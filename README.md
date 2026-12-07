@@ -14,7 +14,7 @@ npm run dev
 Open the displayed address. Production: `npm run build` outputs `dist/`; `npm run preview` serves it. On Vercel use Vite, build `npm run build`, output `dist`. No backend, credentials or database required. Deployment is not automatic and has not been performed.
 
 ## Controls
-WASD moves, Shift sprints, right mouse drag orbits, wheel zooms. Left click strikes, Q parries, E consumes a successful parry's counter, Space dodges, F triggers eligible practice Judgment. P/Escape pauses. Controls dialog, encounter reset and clickable actions are on screen. Keyboard/mouse desktop play is the primary target; mobile has action buttons but no movement joystick.
+WASD moves, Shift sprints, right mouse drag orbits, wheel zooms. Left click strikes, Q parries, E consumes a successful parry's counter, Space jumps, F triggers eligible practice Judgment. P/Escape pauses. Controls dialog, encounter reset and clickable actions are on screen. Keyboard/mouse desktop play is the primary target; mobile has action buttons but no movement joystick.
 
 ## Included
 - Third-person movement and arena boundary, imported KayKit GLB player/enemy with embedded clips.
@@ -38,7 +38,7 @@ Assets retain their source paths/licenses in `Assets/_Project/Art/`. Registry, p
 
 The application now opens on a separate real-time 3D main-menu scene. New Game, Continue, three local save slots, tabbed persistent settings, credits, browser-safe exit, skippable Awakening, and guided tutorial objectives are provided. **See [implementation and test status](Docs/STARTING_EXPERIENCE.md)** for authoritative current behavior; this supersedes earlier prototype-control/validation notes above.
 
-Defaults added: J jump, R interact, L lantern, Tab lock-on, H heavy strike; existing WASD/Shift/Space/Q/E/F controls remain. P/Escape opens the pause menu. Save & Main Menu is at top right. Settings can rebind the keys.
+Defaults: Space jump, R interact, L lantern, Tab lock-on, H heavy strike; WASD/Shift/Q/E/F controls remain. Dodge has been removed. P/Escape opens the pause menu. Save & Main Menu is at top right. Settings can rebind the keys. See [current controls and legacy migration](Docs/CONTROLS.md).
 
 Validation: 16 automated tests passed and a real Chromium WebGL menu/save/settings/opening smoke passed with no page errors. The complete combat tutorial and performance targets are not yet acceptance-tested. No final boss asset, finished cinematic animation, character customization or kill tracking is claimed.
 

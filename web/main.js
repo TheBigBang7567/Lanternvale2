@@ -194,7 +194,6 @@ let player,
   enemyUntil = 0,
   parryUntil = 0,
   recoveryUntil = 0,
-  dodgeUntil = 0,
   busyUntil = 0,
   nextStrike = 0,
   vulnerableUntil = 0,
@@ -542,15 +541,6 @@ function action(name) {
     animate(player, "Block");
     notice("Parry", 0.3);
   }
-  if (name === "dodge") {
-    if (stamina < 18) return;
-    stamina -= 18;
-    record("dodge");
-    if (enemyPhase === "windup" && distance() < 3.5) record("combatDodge");
-    dodgeUntil = time + 0.32;
-    busyUntil = time + 0.42;
-    animate(player, "Dodge_Backward");
-  }
   if (name === "attack" && time >= nextStrike) {
     if (stamina < 12) return;
     stamina -= 12;
@@ -616,13 +606,7 @@ function reset() {
   power = 100;
   enemyPhase = "approach";
   enemyUntil = time + 1;
-  parryUntil =
-    recoveryUntil =
-    dodgeUntil =
-    busyUntil =
-    nextStrike =
-    vulnerableUntil =
-      0;
+  parryUntil = recoveryUntil = busyUntil = nextStrike = vulnerableUntil = 0;
   counter.clear();
   attack = null;
   execution = null;
@@ -687,14 +671,6 @@ function update(dt) {
         );
       } else if (!attack) animate(player, "Idle", true);
     }
-    if (time < dodgeUntil) {
-      const back = new Vector3(
-        -Math.sin(player.root.rotation.y),
-        0,
-        -Math.cos(player.root.rotation.y),
-      );
-      player.root.position.addInPlace(back.scale(dt * 7));
-    }
     const pos = player.root.position;
     const radial = Math.hypot(pos.x, pos.z);
     if (radial > 10) {
@@ -729,7 +705,7 @@ function update(dt) {
         animate(foe, "1H_Melee_Attack", false, 0.65);
       }
     } else if (enemyPhase === "windup" && time >= enemyUntil) {
-      if (distance() <= 2.7 && time >= dodgeUntil) {
+      if (distance() <= 2.7) {
         if (canParry(time, parryUntil, facingDot())) {
           const wasBoss = boss;
           counter.open(foe, time, 1.1);
@@ -810,7 +786,7 @@ function update(dt) {
     ),
     dt,
     grounded: player.root.position.y <= 0.01,
-    enabled: hp > 0 && !execution && time >= dodgeUntil && !paused,
+    enabled: hp > 0 && !execution && !paused,
   });
   $("stamina").style.width = stamina + "%";
   $("enemy-hud").hidden = tutorial.stage < 2;
@@ -1011,8 +987,7 @@ async function boot() {
               !execution &&
               !attack &&
               time >= busyUntil &&
-              time >= recoveryUntil &&
-              time >= dodgeUntil,
+              time >= recoveryUntil,
             grounded: player.root.position.y < 0.02 && verticalVelocity === 0,
             energy: power,
             characterId: "wanderer",
@@ -1109,6 +1084,10 @@ async function boot() {
         },
         applySettings(settings) {
           activeSettings = settings;
+          for (const label of document.querySelectorAll("[data-binding]")) {
+            const key = settings.bindings[label.dataset.binding];
+            label.textContent = key === " " ? "Space" : key.toUpperCase();
+          }
           const keysLabel = document.querySelectorAll("footer .key");
           if (keysLabel[0])
             keysLabel[0].textContent = ["forward", "left", "back", "right"]

@@ -11,7 +11,6 @@ export function tutorialCue(
     camera: "Look around · RMB drag",
     sprint: `Run along the path · ${key("sprint")}`,
     jump: `Step over the broken path · ${key("jump")}`,
-    dodge: `Practice a dodge · ${key("dodge")}`,
     interact: nearShrine
       ? `Examine the weathered stone · ${key("interact")}`
       : "Follow the amber trace to the broken roadside stone.",
@@ -27,7 +26,6 @@ export function tutorialCue(
     light: "Try a light strike · LMB",
     heavy: `Try a heavy strike · ${key("heavy")}`,
     combo: "Follow a light strike with a second light strike.",
-    combatDodge: `Dodge the sentinel’s wind-up · ${key("dodge")}`,
     parry: `Deflect an incoming strike · ${key("parry")}`,
     riposte: `After a parry, riposte · ${key("riposte")}`,
     perfect: `Parry just before impact · ${key("parry")}`,
