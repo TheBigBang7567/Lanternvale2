@@ -1,0 +1,13 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+.vs/
+*.csproj
+*.sln
+__pycache__/
+Assets/_Project/Animations/Mixamo_Local/
+Assets/_Project/Art/Quaternius_Local/
