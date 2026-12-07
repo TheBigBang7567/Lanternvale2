@@ -32,7 +32,6 @@ try {
   await page.keyboard.down("w");
   await page.waitForTimeout(500);
   await page.keyboard.up("w");
-  await page.keyboard.press("j");
   await page.keyboard.press(" ");
   await page.locator("#save-menu").click();
   await page.waitForSelector('body[data-screen="menu"]');

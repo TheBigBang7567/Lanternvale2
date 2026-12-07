@@ -2,7 +2,7 @@ export const stages = [
   {
     title: "I · A wanderer awakens",
     text: "No familiar landmarks. Only the path beneath your feet.",
-    goals: ["move", "camera", "sprint", "jump", "dodge", "interact"],
+    goals: ["move", "camera", "sprint", "jump", "interact"],
   },
   {
     title: "II · What the light remembers",
@@ -12,7 +12,7 @@ export const stages = [
   {
     title: "III · Beyond the light",
     text: "A hollow sentinel stirs. Read its movements, then find your opening. Training proxy: protected vitality during lessons.",
-    goals: ["lock", "light", "heavy", "combo", "combatDodge"],
+    goals: ["lock", "light", "heavy", "combo"],
   },
   {
     title: "IV · A steady hand",
@@ -34,6 +34,12 @@ export class Tutorial {
   constructor(data = { stage: 0, completed: [] }) {
     this.stage = data.stage;
     this.completed = new Set(data.completed);
+    // Resume saves that were waiting only for a removed dodge lesson.
+    while (
+      this.stage < stages.length - 1 &&
+      stages[this.stage].goals.every((goal) => this.completed.has(goal))
+    )
+      this.stage++;
   }
   record(event) {
     if (!stages[this.stage].goals.includes(event)) return false;

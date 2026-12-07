@@ -144,7 +144,6 @@ test("tutorial shows one outstanding goal using actual bindings and contextual p
   tutorial.record("sprint");
   assert.ok(tutorialCue(tutorial, options).label.endsWith("K"));
   tutorial.record("jump");
-  tutorial.record("dodge");
   assert.equal(tutorialCue(tutorial, options).goal, "interact");
   assert.ok(!tutorialCue(tutorial, options).label.includes("Examine"));
   assert.ok(

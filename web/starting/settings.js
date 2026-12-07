@@ -20,8 +20,7 @@ export const defaults = Object.freeze({
     left: "a",
     right: "d",
     sprint: "shift",
-    jump: "j",
-    dodge: " ",
+    jump: " ",
     parry: "q",
     riposte: "e",
     judgment: "f",
@@ -57,9 +56,20 @@ export function sanitizeSettings(raw) {
       next[key] = raw[key];
   if ([30, 60, 120, 0].includes(raw.fps)) next.fps = raw.fps;
   const allowed = /^(?:[a-z0-9]|shift|alt|tab| )$/;
+  const bindings = { ...raw.bindings };
+  // Legacy controls included dodge. Reserve Space for jump on their first read;
+  // swap a custom Space binding onto the former jump key rather than discarding it.
+  if (Object.hasOwn(bindings, "dodge")) {
+    const previousJump = bindings.jump;
+    delete bindings.dodge;
+    bindings.jump = " ";
+    for (const action of Object.keys(defaults.bindings))
+      if (action !== "jump" && bindings[action] === " ")
+        bindings[action] = previousJump;
+  }
   const entries = Object.keys(defaults.bindings).map((key) => [
     key,
-    raw.bindings?.[key],
+    bindings[key],
   ]);
   if (
     entries.every(([, v]) => typeof v === "string" && allowed.test(v)) &&
