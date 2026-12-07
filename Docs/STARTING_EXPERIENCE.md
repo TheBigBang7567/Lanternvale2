@@ -1,3 +1,5 @@
+> **Revision note:** The loading, awakening, hip-lantern mount and tutorial-presentation sections below describe the original milestone. See [the revised opening chapter](OPENING_CHAPTER.md) for current behavior, validation and production-content boundaries.
+
 # The Forgotten Path — starting experience
 
 ## Engine decision

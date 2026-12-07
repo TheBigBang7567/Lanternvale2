@@ -1,4 +1,7 @@
 import "./starting.css";
+import { loadingTip } from "./loading.js";
+import { AwakeningSequence } from "./awakening.js";
+import { version } from "../../package.json";
 import { SaveManager, newProfile } from "./save-manager.js";
 import { SettingsStore } from "./settings.js";
 import { createMenuScene } from "./menu-scene.js";
@@ -22,7 +25,10 @@ export async function createStartingExperience({ engine, canvas, api }) {
     slot = null,
     playtime = 0,
     autoTime = 0,
-    openingTime = 0,
+    openingFramePending = false,
+    loadingTime = 0,
+    pendingLoad = null,
+    loadingBusy = false,
     confirmResolve;
   document.body.insertAdjacentHTML(
     "beforeend",
@@ -39,7 +45,14 @@ export async function createStartingExperience({ engine, canvas, api }) {
       <div class="menu-bottom"><span>THE FORGOTTEN PATH</span><span>LOCAL SAVES · NO ACCOUNT REQUIRED</span><span>BABYLON.JS / JS</span></div>
       <div class="scene-caption"><span>THE WANDERER</span><p>An ancient light.<br>An unanswered calling.</p></div>
     </main>
-    <div id="opening-ui" hidden><span>AWAKENING</span><p id="opening-caption"></p><button id="skip-opening">SKIP OPENING →</button></div>
+    <section id="journey-loading" hidden aria-label="Loading the Forgotten Path">
+      <div class="loading-brand">LANTERN<br><span>VALE</span></div>
+      <div class="loading-location"><small>THE FORGOTTEN PATH</small><h2>A light still burning.</h2><p>A forest without a familiar name.<br>A path worn by those who did not return.</p></div>
+      <div class="loading-progress"><span aria-hidden="true">✧</span><label id="loading-task" for="journey-progress">Preparing your journey</label><progress id="journey-progress" max="1" value="0"></progress><p id="loading-count" role="status"></p><div id="loading-failure" hidden><p id="loading-error" role="alert"></p><button id="retry-journey">Retry loading</button><button id="cancel-journey">Return to title</button></div></div>
+      <p id="loading-tip"></p><small class="loading-version">VERSION ${version} · PROTOTYPE</small>
+    </section>
+    <div id="awakening-darkness" hidden aria-hidden="true"></div>
+    <div id="opening-ui" hidden><span>THE FORGOTTEN PATH · AWAKENING</span><button id="pause-opening">PAUSE</button><button id="resume-opening" hidden>RESUME →</button><p id="opening-caption"></p><button id="skip-opening">SKIP OPENING →</button></div>
     <div id="journey-bar" hidden><button id="save-menu">SAVE & MAIN MENU</button><button id="pause-menu">PAUSE / SETTINGS</button><span id="save-status" role="status"></span></div>
     <dialog id="confirm-dialog"><span class="overline">LANTERN VALE</span><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button id="confirm-no">Cancel</button><button id="confirm-yes">Confirm</button></div></dialog>
   `,
@@ -60,9 +73,14 @@ export async function createStartingExperience({ engine, canvas, api }) {
   apply(settings);
   function setScreen(value) {
     mode = value;
+    audio.setScene(value);
     document.body.dataset.screen = value;
     $("front-end").hidden = !["menu", "paused-menu", "exited"].includes(value);
-    $("opening-ui").hidden = value !== "opening";
+    $("opening-ui").hidden = !["opening", "opening-paused"].includes(value);
+    $("awakening-darkness").hidden = !["opening", "opening-paused"].includes(
+      value,
+    );
+    $("journey-loading").hidden = value !== "loading";
     $("journey-bar").hidden = value !== "game";
     api.clearInput();
     api.onScreen(value);
@@ -145,28 +163,90 @@ export async function createStartingExperience({ engine, canvas, api }) {
     transitioning = false;
     requestAnimationFrame(() => $("screen-fade").classList.remove("dark"));
   }
-  function loadRecord(record, opening = false) {
-    if (record.state !== "valid" || transitioning) return;
-    profile = structuredClone(record.data);
-    slot = record.slot;
-    playtime = profile.playtime;
-    autoTime = 0;
-    api.load(profile);
-    api.setPaused(false);
-    audio.unlock();
-    fade(() => {
-      setScreen(opening ? "opening" : "game");
-      openingTime = 0;
-      if (opening) api.beginOpening();
-      else api.endOpening();
+  const awakening = new AwakeningSequence({
+    frame(frame) {
+      $("awakening-darkness").style.opacity = frame.darkness;
+      $("opening-caption").textContent = frame.caption;
+      $("opening-caption").hidden = !settings.subtitles;
+      api.openingTick(frame);
+    },
+    cue(name) {
+      api.openingCue?.(name);
+      if (name === "bell") audio.bell();
+    },
+    finish() {
+      api.endOpening();
+      if (profile) profile.world = { ...profile.world, awakeningSeen: true };
+      setScreen("game");
+      api.setPaused(false);
       canvas.focus();
-    });
-    status(
-      record.recovered
-        ? "Recovered valid backup; original corrupt data was retained."
-        : "Local save loaded.",
-    );
+      save();
+    },
+  });
+  function loadingProgress(state) {
+    $("journey-progress").max = Math.max(1, state.total);
+    $("journey-progress").value = state.completed;
+    $("loading-task").textContent = state.label || "Preparing your journey";
+    $("loading-count").textContent =
+      `${state.completed} / ${state.total} preparation tasks complete`;
   }
+  async function loadRecord(record, opening = false) {
+    if (record.state !== "valid" || transitioning || loadingBusy) return;
+    pendingLoad = { record, opening };
+    loadingBusy = true;
+    loadingTime = 0;
+    $("loading-failure").hidden = true;
+    api.setPaused(true);
+    setScreen("loading");
+    audio.unlock();
+    try {
+      await api.prepareWorld(loadingProgress);
+      // Publish profile ownership only after assets are ready. Failed loads do not mutate saves.
+      profile = structuredClone(record.data);
+      slot = record.slot;
+      playtime = profile.playtime;
+      autoTime = 0;
+      api.load(profile);
+      if (opening) {
+        setScreen("opening");
+        openingFramePending = true;
+        api.beginOpening();
+        $("resume-opening").hidden = true;
+        $("pause-opening").hidden = false;
+        awakening.start();
+      } else {
+        api.endOpening();
+        setScreen("game");
+        api.setPaused(false);
+      }
+      canvas.focus();
+      status(
+        record.recovered
+          ? "Recovered valid backup; original corrupt data was retained."
+          : "Local save loaded.",
+      );
+      pendingLoad = null;
+    } catch (error) {
+      $("loading-failure").hidden = false;
+      $("loading-error").textContent =
+        "Unable to enter the forest: " + error.message;
+      $("loading-task").textContent = "The path could not be prepared.";
+      $("retry-journey").focus();
+    } finally {
+      loadingBusy = false;
+    }
+  }
+  $("retry-journey").onclick = () => {
+    if (pendingLoad && !loadingBusy)
+      loadRecord(pendingLoad.record, pendingLoad.opening);
+  };
+  $("cancel-journey").onclick = () => {
+    if (!loadingBusy) {
+      pendingLoad = null;
+      setScreen("menu");
+      home();
+    }
+  };
   function capture() {
     return {
       ...profile,
@@ -294,7 +374,10 @@ export async function createStartingExperience({ engine, canvas, api }) {
         "Kay Lousberg · KayKit",
         "Wanderer and skeleton models, embedded character animations. CC0 1.0. kaylousberg.com",
       ],
-      ["Kenney", "Nature models in the cinematic menu. CC0 1.0. kenney.nl"],
+      [
+        "Kenney",
+        "Nature models and provisional movement sound effects. CC0 1.0. kenney.nl · Audio originals: official KenneyNL/Starter-Kit-FPS repository.",
+      ],
       [
         "Babylon.js & Vite",
         "Babylon.js: Apache-2.0. Vite: MIT. Open-source runtime and build tooling.",
@@ -366,11 +449,25 @@ export async function createStartingExperience({ engine, canvas, api }) {
     });
   };
   function finishOpening() {
-    api.endOpening();
-    setScreen("game");
-    canvas.focus();
+    if (!["opening", "opening-paused"].includes(mode)) return;
+    awakening.finish();
+  }
+  function pauseOpening(paused = true) {
+    if (!["opening", "opening-paused"].includes(mode)) return;
+    awakening.paused = paused;
+    openingFramePending = true;
+    setScreen(paused ? "opening-paused" : "opening");
+    $("resume-opening").hidden = !paused;
+    $("pause-opening").hidden = paused;
+    api.setPaused(paused);
+    if (paused) audio.suspend();
+    else audio.unlock();
+    if (paused) $("resume-opening").focus();
+    else canvas.focus();
   }
   $("skip-opening").onclick = finishOpening;
+  $("pause-opening").onclick = () => pauseOpening(true);
+  $("resume-opening").onclick = () => pauseOpening(false);
   document.addEventListener("pointerdown", () => {
     if (mode !== "exited") audio.unlock();
   });
@@ -399,17 +496,23 @@ export async function createStartingExperience({ engine, canvas, api }) {
     ].focus();
   });
   document.addEventListener("keydown", (event) => {
-    if (mode === "opening" && (event.key === "Escape" || event.key === " ")) {
+    if (
+      ["opening", "opening-paused"].includes(mode) &&
+      event.key === "Escape"
+    ) {
       event.preventDefault();
-      finishOpening();
+      pauseOpening(mode === "opening");
     }
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) window.location.reload();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && mode === "game") {
-      save();
+    if (document.hidden) {
+      if (mode === "game") {
+        save();
+        $("pause-menu").click();
+      } else if (mode === "opening") pauseOpening(true);
       audio.suspend();
     }
   });
@@ -440,20 +543,18 @@ export async function createStartingExperience({ engine, canvas, api }) {
     },
     render(dt) {
       sceneTime += dt;
+
       if (mode === "game") return false;
-      if (mode === "opening") {
-        openingTime += dt;
-        const captions = [
-          "The path has forgotten its name.",
-          "But the lantern remembers.",
-          "Carry the light.",
-        ];
-        $("opening-caption").textContent =
-          captions[Math.min(2, Math.floor(openingTime / 2.5))];
-        $("opening-caption").hidden = !settings.subtitles;
-        api.openingTick(openingTime, settings);
-        if (openingTime >= 7.5 || settings.reducedMotion) finishOpening();
-        api.renderOpening();
+      if (mode === "loading") {
+        loadingTime += dt;
+        $("loading-tip").textContent = loadingTip(loadingTime);
+        menu.render(sceneTime, settings);
+        return true;
+      }
+      if (["opening", "opening-paused"].includes(mode)) {
+        awakening.tick(openingFramePending ? 0 : dt, settings.reducedMotion);
+        openingFramePending = false;
+        api.renderOpening(mode === "opening-paused");
         return true;
       }
       if (mode !== "exited") menu.render(sceneTime, settings);

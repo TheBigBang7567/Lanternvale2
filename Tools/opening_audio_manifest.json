@@ -1,0 +1,33 @@
+{
+  "creator": "Kenney",
+  "repository": "KenneyNL/Starter-Kit-FPS",
+  "revision": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+  "acquired": "2026-12-07",
+  "license": "CC0-1.0",
+  "licenseEvidence": "Assets/_Project/Audio/Kenney/StarterKitFPS/UPSTREAM_README_LICENSE.md",
+  "modified": false,
+  "files": [
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/walking.ogg",
+      "upstreamPath": "sounds/walking.ogg",
+      "gitBlob": "e6779055b20c4d9b5ff26bd0372ab32aa5ce08df",
+      "bytes": 53585,
+      "sha256": "51d44e4ce2e06607f7be1bb7fe60d7630c78fdbcd608e7c65d5a8910cc88680c"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/land.ogg",
+      "upstreamPath": "sounds/land.ogg",
+      "gitBlob": "3d97f7b09210641f9f3bdf020ff728e8d868f5ba",
+      "bytes": 5885,
+      "sha256": "145a1c17125dc4d344ac135bc5073e35ea12e19700ca30ee6e1e477010b4dca0"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/jump_a.ogg",
+      "upstreamPath": "sounds/jump_a.ogg",
+      "gitBlob": "8706f47583b6ec8a0fda6330f4f8b912d2f8373b",
+      "bytes": 8611,
+      "sha256": "8aba76c0bedcbb0eed297d1617500b48fefc674272b168b3f06418a2ab0a940b"
+    }
+  ],
+  "scope": "Generic movement Foley only; no weapon, creature, boss or ambient recordings."
+}

@@ -1,6 +1,8 @@
 import { SceneLoader } from "@babylonjs/core";
 import treeUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/tree_oak.glb?url";
 import rockUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/rock_largeA.glb?url";
+import grassUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/grass_large.glb?url";
+import shrubUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/plant_bushLarge.glb?url";
 import mossUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/hanging_moss.glb?url";
 
 /** Decorative instances stay outside the central traversal strip. No hidden collision claims. */
@@ -10,6 +12,8 @@ export async function enrichForgottenPath(scene) {
     [treeUrl, 18, "tree"],
     [rockUrl, 10, "rock"],
     [mossUrl, 5, "moss"],
+    [grassUrl, 12, "grass"],
+    [shrubUrl, 6, "shrub"],
   ]) {
     const result = await SceneLoader.ImportMeshAsync("", "", url, scene);
     const source = result.meshes[0],
@@ -19,7 +23,13 @@ export async function enrichForgottenPath(scene) {
         i === 0 ? source : source.clone("forgotten " + kind + " " + i);
       const angle = i * 2.399,
         radius =
-          kind === "tree" ? 10 + i * 0.3 : kind === "rock" ? 7 + i * 0.35 : 9;
+          kind === "tree"
+            ? 10 + i * 0.3
+            : kind === "rock"
+              ? 7 + i * 0.35
+              : kind === "grass" || kind === "shrub"
+                ? 10.6 + (i % 3) * 0.6
+                : 9;
       node.position.set(
         Math.sin(angle) * radius,
         kind === "moss" ? 2 : 0,

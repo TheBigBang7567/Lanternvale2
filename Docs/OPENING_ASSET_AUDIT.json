@@ -1,0 +1,762 @@
+{
+  "scope": "Local originals and license documents; presence is not approval or runtime integration.",
+  "files": [
+    {
+      "path": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/AnimationLibrary_Godot_Standard.bin",
+      "bytes": 1587224,
+      "sha256": "6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c"
+    },
+    {
+      "path": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/AnimationLibrary_Godot_Standard.gltf",
+      "bytes": 2459987,
+      "sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765"
+    },
+    {
+      "path": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/LICENSE_CC0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/PROVENANCE.txt",
+      "bytes": 171,
+      "sha256": "16a7439d9a391647fc636f7f46aa86de72ab8170496b03618efd26627d54ae04"
+    },
+    {
+      "path": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/UPSTREAM_README.md",
+      "bytes": 1051,
+      "sha256": "370e6ff244ef43b269f936be7d630a77a3eb7ed8bbc3315ffcae5b327b814fcb"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/Barbarian.glb",
+      "bytes": 3613268,
+      "sha256": "cefc311a0e10c7858b6141f5ada7e33268727564fb8ac1347aab97d000669cc6"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/Knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/LICENSE_KayKit_Adventurers_CC0.txt",
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/Mage.glb",
+      "bytes": 3589240,
+      "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/Rogue.glb",
+      "bytes": 3616284,
+      "sha256": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d"
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/KayKit/Adventurers/Rogue_Hooded.glb",
+      "bytes": 3597652,
+      "sha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545"
+    },
+    {
+      "path": "Assets/_Project/Art/Enemies/KayKit/Skeletons/LICENSE_KayKit_Skeletons_CC0.txt",
+      "bytes": 914,
+      "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
+    },
+    {
+      "path": "Assets/_Project/Art/Enemies/KayKit/Skeletons/Skeleton_Minion.glb",
+      "bytes": 4814296,
+      "sha256": "6ffc003f895bed0b074791e0e490846210a2e2f8fc7da300aba53cc185f95968"
+    },
+    {
+      "path": "Assets/_Project/Art/Enemies/KayKit/Skeletons/Skeleton_Warrior.glb",
+      "bytes": 4863620,
+      "sha256": "178b6fda810b814c250d8a2010c24dfd9b458b9006dd323353e620b7ff118bbe"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/LICENSE_KayKit_Dungeon_CC0.txt",
+      "bytes": 829,
+      "sha256": "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/banner_patternA_red.fbx",
+      "bytes": 22652,
+      "sha256": "7102e30281fa30237c2965f525bfa0a9a8b7ad60b4e1894876e1cb9be8d5865f"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/banner_red.fbx",
+      "bytes": 22140,
+      "sha256": "73052ab54aa9c2a9b2fe4ab1d682cf3a947eaa2d201d6f9b4088000e9188be04"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/barrel_large.fbx",
+      "bytes": 36012,
+      "sha256": "da828b2bcbfb12148b49e40d4937c0c58b135eba7c15b823caee49fb54ef2fa9"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/barrel_small.fbx",
+      "bytes": 24716,
+      "sha256": "c73d7ce42f49578568d814e893291ee7b6e3b48f589931b810c959ba8d716bcd"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/box_large.fbx",
+      "bytes": 23932,
+      "sha256": "aff06878cd523c00eb5175c43c11269214ba58ce2adaeccec16a9896fab42505"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/candle.fbx",
+      "bytes": 21084,
+      "sha256": "34184dd94c26d9d86bc913d565822d180e54e010affc561c3ec310e022567df5"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/candle_lit.fbx",
+      "bytes": 22652,
+      "sha256": "c0910a846c5931da72af1e5c6627e56a69e28a6093b8549ffb335c90f7d1657a"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/candle_thin_lit.fbx",
+      "bytes": 22684,
+      "sha256": "46592065b5b5bfeb43c84a9bf82e730aaccd2a86c8d3491be00dc51b9b87ac42"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/candle_triple.fbx",
+      "bytes": 25308,
+      "sha256": "071916e5bb4131e8721f1b84e27a75dd5f666a028e1e2940a56c4123317212a9"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/chair.fbx",
+      "bytes": 28012,
+      "sha256": "928307efbb1b00ba03a692dc2bb87278dd13067305774e0dbb47f416072ea138"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/chest.fbx",
+      "bytes": 42364,
+      "sha256": "c3da5bf539ad78365b51392318b5967bf9708fdfcdbadb20631d50505d155f62"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/chest_gold.fbx",
+      "bytes": 67148,
+      "sha256": "672f98242543b2ba3a51ba33109d82101d961de127690f3846270e2430fe8d01"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/coin.fbx",
+      "bytes": 21740,
+      "sha256": "5d70db217a869f253a322274f42bf78ffa3859e0d1de4ed331ba4f143d817f12"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/coin_stack_small.fbx",
+      "bytes": 31436,
+      "sha256": "a3a7b0cee44a60a5a2225bde5c47baeb499ba06a2d0853b9bd27ff5bd4550ade"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/column.fbx",
+      "bytes": 20076,
+      "sha256": "1684a020001824097a8589e9112d97f58292e7c158dca961d852c787b8243688"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/crates_stacked.fbx",
+      "bytes": 62076,
+      "sha256": "73e5c7443b1ce29c63d1b77cfc911fe0fc7835afe1f9417f0ff7ae3a0678e933"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/floor_dirt_large.fbx",
+      "bytes": 23628,
+      "sha256": "fe6f6db72b83abd11e9adfd6d04c312ace4dd4667ff59f1eff597f76e0a4d3f4"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/floor_tile_large.fbx",
+      "bytes": 23372,
+      "sha256": "cb666e89b5e09da74ee98b1e397e30a973ca06f606dde2bf1775d3a233cec19a"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/floor_tile_small.fbx",
+      "bytes": 20524,
+      "sha256": "07bdab0b6d90f856b4535b555355d226969d892573b8dd09b9692fe30b587c67"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/floor_wood_large.fbx",
+      "bytes": 24044,
+      "sha256": "81be93d3fb9c3c1b64e17ef3dd4ed845657418fb4fffbb58d530b1179bccae1e"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/key.fbx",
+      "bytes": 23820,
+      "sha256": "7c9784b9a9c55bcb5b2c77140e7470fa83b3183546470ad915c1cbe2d9e4e8c5"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/keyring_hanging.fbx",
+      "bytes": 41628,
+      "sha256": "d9bbf51cd6c4b64f8ab1baf14444099a84fe38682ad499f11e88f3010fb1797f"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/pillar.fbx",
+      "bytes": 22140,
+      "sha256": "b99d1ff953edb9a932156c8b427aa25d30230cf3a5f607b0a428ee2410cbd55d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/pillar_decorated.fbx",
+      "bytes": 44652,
+      "sha256": "1f2af46f6954630664637a5074dda2535a75e284d25c9b95be313bba978aeaa7"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/rubble_half.fbx",
+      "bytes": 36780,
+      "sha256": "86a238199deffe508bb8c2b51d0734a148642ac8af798df9cb4a92a11e27cf17"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/rubble_large.fbx",
+      "bytes": 54220,
+      "sha256": "95e9539420308fa1fd4a4336a81ce994cd329e7b8fc048afab93a2a1027badb6"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/shelf_small_candles.fbx",
+      "bytes": 26332,
+      "sha256": "8a89845a09cab80ebbb145dd0393f6ab8361ca31b09508a7215bf4b56f6ad139"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/stairs.fbx",
+      "bytes": 29548,
+      "sha256": "1d835a1526d494481c69b78c8d311d828cb4b3c5583d5c753d2a75263826b001"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/stairs_wood.fbx",
+      "bytes": 25436,
+      "sha256": "4e15c87e47e06bfb7516c491d17df0834529bac74af3dd1ffb5d4c56f450cca4"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/sword_shield.fbx",
+      "bytes": 38236,
+      "sha256": "4047949c75ec81be4597f03f0dacb32df556b7f939aedca80729c8a23946aacb"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/table_medium.fbx",
+      "bytes": 25884,
+      "sha256": "5a7ba363a893ad786ae53d6e4c6ac6e6c950db988a099bebf243b0a0d2da225e"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/torch.fbx",
+      "bytes": 25788,
+      "sha256": "d468b4a0bd41a3ab97b4a6b4b831fdf15ec7f61f1a370960243af39d0f43d586"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/torch_lit.fbx",
+      "bytes": 27404,
+      "sha256": "72b808e123a01a2ed16eb0748cc9215ce5266b6e73abb28580800fe5d3808be5"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/torch_mounted.fbx",
+      "bytes": 28460,
+      "sha256": "edd053866ec82f441d0ee3239075f9c6a1fa9e0d4da8d881caa112ba0180560b"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/trunk_medium_A.fbx",
+      "bytes": 23580,
+      "sha256": "ccde8cc22d2bae59441ca0d740fa4241619356689b0cbc48fd17aa05b576dcc1"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/wall.fbx",
+      "bytes": 33180,
+      "sha256": "93bb647a900a2f9d9485f44e4f0675d4239aa5360dcc30db2748a289d6442a25"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/wall_broken.fbx",
+      "bytes": 44524,
+      "sha256": "efe9f9b34def96636834ee11e0524a2bc569b2ddd44e5e999dd6501c8dc7eb4d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/wall_corner.fbx",
+      "bytes": 32700,
+      "sha256": "1b287197b7d656028e045aa241c9083a8fade45851923430a3ad58f240f6be7f"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/wall_cracked.fbx",
+      "bytes": 86204,
+      "sha256": "7942aa32d7f719cf1ddb38eb0975590e9e89093a9de31e57878819e0b97476d6"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/KayKit/Dungeon/wall_doorway.fbx",
+      "bytes": 52012,
+      "sha256": "3183607615032fa3113e2fe0e22a06580f5f6c040e6eda556334a591a4ef362d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/LICENSE_Kenney_Castle_CC0.txt",
+      "bytes": 713,
+      "sha256": "aac944f18106b3a3e29c6fdeec02523d4cab4c735abc01f5a8fa88a79ae173ef"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/bridge-straight.glb",
+      "bytes": 16832,
+      "sha256": "ef15989c3d5c7392563888bbedda86de3c1ec4b3013c71c61e25b5257a6f9180"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/door.glb",
+      "bytes": 16968,
+      "sha256": "d9bc817e776e34fc24ad5b448b8cfc2c02603e79f6d90597de8936dc65a07359"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/gate.glb",
+      "bytes": 13880,
+      "sha256": "fdc3d5b07f619dcacbf2af36024dc9a356696e541f6ce409a5305be782665ec9"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/metal-gate.glb",
+      "bytes": 23240,
+      "sha256": "7d41f469c9ed3000370bd7995b2fca5ac77ebe0ae1d1f321bb7a9d6f4b86f677"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/rocks-large.glb",
+      "bytes": 16204,
+      "sha256": "7ea1ee769eb063b192c3c3744cd32a11616320f7ca491fbe23289552f6655595"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/stairs-stone.glb",
+      "bytes": 9836,
+      "sha256": "ec21b1d65c04ba6384734c31ac542bb4015541e652c411796fd7bcf292e6413c"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/tower-square.glb",
+      "bytes": 16564,
+      "sha256": "ae2e4f11247fef4e8e550011c20bc1862839cd4cfd21590aec9781ae0fbbbc7f"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/tree-large.glb",
+      "bytes": 21248,
+      "sha256": "a72a7c237857a9fb04d51b05e3513e97a4d5d5572a709b3251f96b5bffd0a5ab"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/wall-doorway.glb",
+      "bytes": 37560,
+      "sha256": "8daf5cccceace888d51d74b0e0254e192004faf926e07f1b28e94191879af3a6"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Castle/wall.glb",
+      "bytes": 16552,
+      "sha256": "b2ea00acbf4ba91ff0d4b8b942edf9fa12d821abd0b2c945c57a2b9b3153cfe3"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/LICENSE_Kenney_FantasyTown_CC0.txt",
+      "bytes": 705,
+      "sha256": "fb8e4817197ef9f62215e95b4451a0f09c769c8e03e416e3a2ce108dfa6117e4"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/fence.glb",
+      "bytes": 7672,
+      "sha256": "92261b9419108d84f3db0def5eadeffa783032029897562b1f512e4a7570ef48"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/fountain-round.glb",
+      "bytes": 84848,
+      "sha256": "8d19741e2cca6cbdce114b950b4aa12af625979bbc17b2910ef2366834af5565"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/lantern.glb",
+      "bytes": 14984,
+      "sha256": "f270637e3083d6e84a30626ee05df2b09597a642985a7f5c3e4ab5bb1c7a8d55"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/pillar-stone.glb",
+      "bytes": 11324,
+      "sha256": "1eda742ccbc67ead6edead25c687f55d8671b88786b9e23c08ae7982bccb4b7c"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/road.glb",
+      "bytes": 2788,
+      "sha256": "85630c89588bdc19285a7b5e894c1ddac69d7ce2b069966453800519e446f900"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/rock-large.glb",
+      "bytes": 18876,
+      "sha256": "425bea0dd3c8d9198a067a2faad1df8860c5b9eb53560ce5c67347a79852b9d1"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/stairs-stone.glb",
+      "bytes": 12172,
+      "sha256": "ce92a069280c069d675f030a7258a50f5271cd8070e84339c120faa6c115e61d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/stall.glb",
+      "bytes": 11500,
+      "sha256": "f0a636fccb7d57c38f5acd58881c468f4872f1bcda1e9fd9b1118e76110565a1"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/tree-crooked.glb",
+      "bytes": 19252,
+      "sha256": "da4349701dd3fc474f7bb03cfe8b230bec0919025d8d1ecac0d1061a23c5e910"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/tree.glb",
+      "bytes": 18188,
+      "sha256": "e8d81b97297de62699b92559cee7b247da84b1815df2515e42fd5a318a30b8d7"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/wall-door.glb",
+      "bytes": 29276,
+      "sha256": "79b2d40db110ca96a6e77d4261da665fdf8c68f4c20c2afef5bce1c28ad72857"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/FantasyTown/wall-window-stone.glb",
+      "bytes": 12484,
+      "sha256": "7ed37c9b795febc8b414d75ccdf9e8c04a94a791a9adbf6e548ed6ddbf0aba3c"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/LICENSE_Kenney_Nature_CC0.txt",
+      "bytes": 611,
+      "sha256": "cb96b75e3560ac78d7a53ce6f083f4cdb5c53faea6141b62d63458dcfe1e4b9d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/bridge_stone.glb",
+      "bytes": 17708,
+      "sha256": "b8b311f525ad616fcdebb6463db8b0c7710af58eb45308b54c08bcb290a2315e"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/campfire_stones.glb",
+      "bytes": 17344,
+      "sha256": "54869db23243a3f4905bc00bd4cd93b1037b28556ab3ef93e7a893a093791e35"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/cliff_cave_rock.glb",
+      "bytes": 5480,
+      "sha256": "2d83296b0166ad0e980152ad4f45b4e45349e932a6b6c2adbe7eb606a6472d8d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/cliff_large_rock.glb",
+      "bytes": 3560,
+      "sha256": "f9bf79cd3a76bbe11f4887053655585e467e14f2528678215a820896669e4e8e"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/grass_large.glb",
+      "bytes": 18504,
+      "sha256": "af49a595624abca7249824eeefb944d4baf974abeeb5b16110d175da3563d6cd"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/hanging_moss.glb",
+      "bytes": 4776,
+      "sha256": "2124c2d038054f1ea89d470a6095d35c2fbdb2674916db93400ea6ed5f499cb0"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/log_stack.glb",
+      "bytes": 10896,
+      "sha256": "90eaae4a01ba1f25c2f0c6d83087e4a7a8fac684f2452615245333968d118d68"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/mushroom_redGroup.glb",
+      "bytes": 14960,
+      "sha256": "29f02df0589dd2b09e8d2aff6a4662394dac5cfcf1fec701640dcbd6127e0802"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/path_stone.glb",
+      "bytes": 12392,
+      "sha256": "06f2eb4f914df4dd419b7fb33e81059bc0b1a5b941a193b7c9f8ffd8851146c5"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/plant_bushLarge.glb",
+      "bytes": 6436,
+      "sha256": "10e1d9fbf29d96d1d1a56fb2ce25ae66537505101759229afe01ae22c6c45e02"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/rock_largeA.glb",
+      "bytes": 7552,
+      "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/rock_tallA.glb",
+      "bytes": 12072,
+      "sha256": "88250f236a3b75f8b55c1d8afb6af020f8a91b1e81f9fb51f7ef513420d45a2d"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/tree_detailed.glb",
+      "bytes": 31412,
+      "sha256": "c041daf2f0fb1d49e4325227cbcd58667adbe51e9b55e8c1f0a94b74cc521b3b"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/tree_oak.glb",
+      "bytes": 14644,
+      "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/tree_pineTallA.glb",
+      "bytes": 7200,
+      "sha256": "e0a56eb196d8a64ba86c7304d607136e17e6f9ad748dffcf86bd53b18b91b196"
+    },
+    {
+      "path": "Assets/_Project/Art/Environments/Kenney/Nature/tree_thin.glb",
+      "bytes": 17200,
+      "sha256": "f0f1f6861fe0446963d3be216cc628324f538bb0841bc9a8e14140313f64e2f3"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Adventurers/barbarian_texture.png",
+      "bytes": 15089,
+      "sha256": "7329b2ff9709e8d54c886d5ef49c08bd42b12be3bbb2facb1488a6b48b1e8a80"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Adventurers/knight_texture.png",
+      "bytes": 14172,
+      "sha256": "5d250ccc5da020e6126bfa3839f83bd9a465a951ed223e4d13c08b1925e154d4"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Adventurers/mage_texture.png",
+      "bytes": 16311,
+      "sha256": "ea49f094b960402635fe51db9f1864960c97271b17f2e3554e5aca1b2bbba144"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Adventurers/rogue_texture.png",
+      "bytes": 16670,
+      "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Dungeon/dungeon_texture.png",
+      "bytes": 15794,
+      "sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/KayKit/Skeletons/skeleton_texture.png",
+      "bytes": 17037,
+      "sha256": "15741a25c53e04fa9bf3beac3bc0de442359404b1ff9be863b892cb551ad3657"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/Kenney/Castle/colormap.png",
+      "bytes": 7529,
+      "sha256": "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0"
+    },
+    {
+      "path": "Assets/_Project/Art/Textures/Kenney/FantasyTown/colormap.png",
+      "bytes": 11143,
+      "sha256": "4aac939dc33195e35caf8c382ee3cb170054da763577f22d3c22692ec6afccdf"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/LICENSE_KayKit_Adventurers_CC0.txt",
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/arrow.fbx",
+      "bytes": 20524,
+      "sha256": "a51639e9013dd1f286673e2aa9c7fc0ac779737d6d559b24938020b8cfa4347c"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/arrow_bundle.fbx",
+      "bytes": 28700,
+      "sha256": "64080ce3fb658a2ae3c9bb638a68636ee2b264a2d57f37b8be6ff7e1774cab8d"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/axe_1handed.fbx",
+      "bytes": 28060,
+      "sha256": "47e40a1cc50bc79e0da3ef51d16023cfd325adca1e3f80cbdc663b52fd049570"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/axe_2handed.fbx",
+      "bytes": 37580,
+      "sha256": "8db66a822155d9e21468f86106c11c4aa252271019b5c7525a3e4f8d82f2c923"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/crossbow_1handed.fbx",
+      "bytes": 38796,
+      "sha256": "61edb113732244f158fc66d65e1ba4ee190c17a145244a054084ccaf5abbf735"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/crossbow_2handed.fbx",
+      "bytes": 47068,
+      "sha256": "3e3c0e13bf40cc348f14830252cd2afebcc6e87b730704af9bbb1d775ad64126"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/dagger.fbx",
+      "bytes": 24908,
+      "sha256": "f0affa1658fd5d5b68a2943c234a702506ecf2444c6f3415c7ae691891939dc2"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/mug_empty.fbx",
+      "bytes": 29308,
+      "sha256": "e5d7b20b1d10115b7e36cc209717a12400f965dd236d50f11f28944cdbf2572e"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/mug_full.fbx",
+      "bytes": 30636,
+      "sha256": "91ef6a2da7b0b7c1c7d6c3215a711febcbaf6f74466c10c8df2a57467642dc39"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/quiver.fbx",
+      "bytes": 28092,
+      "sha256": "73fde26a35c042388571272b90d8b3f724a38586c83175d1df2a33a885b9512b"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_badge.fbx",
+      "bytes": 27596,
+      "sha256": "8ae485d8451075d19ce504489328e7f3e9dea5cddbddee916508321853795604"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_badge_color.fbx",
+      "bytes": 27596,
+      "sha256": "e3bfeba6200beedd80446dd8133d3490a017582390dba196dfcb37167eeb8dd8"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_round.fbx",
+      "bytes": 28556,
+      "sha256": "ff5fa03567d7b103517f23d1b3c0167ca8c2e9d56aaeeadc290e081b961fba1e"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_round_barbarian.fbx",
+      "bytes": 28524,
+      "sha256": "1364d64fc5a881c8eaf85ee7bff7aa521c9cc6867d1cd4e26dc9361e99d5624e"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_round_color.fbx",
+      "bytes": 28508,
+      "sha256": "6ef74f03d40e87b4c4f42ef420d30ed13c7754ed886469f40fd76e34dba7fdb7"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_spikes.fbx",
+      "bytes": 33596,
+      "sha256": "7d6351e61876bdd1ab20639a746ed94a51521a2172d535e00881f888e7c2bcb0"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_spikes_color.fbx",
+      "bytes": 33596,
+      "sha256": "3a008e746fa56377d8b0f92b07e29665ce8ef82078965aa9785ce19656cde896"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_square.fbx",
+      "bytes": 27884,
+      "sha256": "737acd5ebb721e9a5805799e11a84d48a880fa8dc5e46574df6e8f01407dd404"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/shield_square_color.fbx",
+      "bytes": 27916,
+      "sha256": "3d409ce6cfd46ebfb9c08145bbd92d50c0c29d696d24aabf77b78fb88f82f194"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/smokebomb.fbx",
+      "bytes": 27596,
+      "sha256": "2cc70aba1667781a76eb11d31ea784f5318c9973c547d4e543bbff833623b1ab"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/spellbook_closed.fbx",
+      "bytes": 27276,
+      "sha256": "9dce46390f4d1153d86e06ec2dfff9801f278afd3b237804bf0ccfb1e438c161"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/spellbook_open.fbx",
+      "bytes": 27468,
+      "sha256": "7cbffc860fb4366c9af0cb34a14dc8a5abee8758711fe3643d8ae5d3d0431a2d"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/staff.fbx",
+      "bytes": 32780,
+      "sha256": "74d044a7fca7ad1cbabced27ba5b1297bc12c8c86c06847e5f66b031fef6e480"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/sword_1handed.fbx",
+      "bytes": 28428,
+      "sha256": "311c0a8fbc7ebf038e3a20c0a2cdc3ed35c3e2b8a1bf50417ba49019b79ab02f"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/sword_2handed.fbx",
+      "bytes": 32044,
+      "sha256": "ae552491836027756bf322873e98056c8bd28e749d5c97f35a6ba940841a415d"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/sword_2handed_color.fbx",
+      "bytes": 32060,
+      "sha256": "b9dd813160bdca65320dde0209a5d091b5896bbafd85b0414954e895029fc0dd"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Adventurers/wand.fbx",
+      "bytes": 23516,
+      "sha256": "f4c563572a1ed37ef88521cd904c5634632642eb3c4e0d80b7db1e5362ab7b38"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Skeletons/Skeleton_Axe.fbx",
+      "bytes": 37324,
+      "sha256": "b921180f7cc55306c4907e51676d3f7b6cecf0ab2f90095e269ba807e023f55c"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Skeletons/Skeleton_Blade.fbx",
+      "bytes": 34508,
+      "sha256": "16c3d747dcbb0fc12902f4d99a31edee06c02348815308dc19a02ac1955ee515"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Skeletons/Skeleton_Shield_Large_A.fbx",
+      "bytes": 43916,
+      "sha256": "af3716e0e3fe2f3a32e23a8c367bd556f75c208566c5b47c30cdba8bd19c1764"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Skeletons/Skeleton_Shield_Small_A.fbx",
+      "bytes": 35004,
+      "sha256": "5bec95be571aa131bda1c66eefcfd172b84ccb7d710e635d2eca0064dcaea256"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/KayKit/Skeletons/Skeleton_Staff.fbx",
+      "bytes": 77836,
+      "sha256": "7b9fa1ec537d6c5d609e83c2e3d13e247ca252716cab36a6fa83a63100145457"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/Arrow.glb",
+      "bytes": 16828,
+      "sha256": "f9a2bef6b536abd78a3fac5cc768fbded5e6c431811f774e35e262be7018e7db"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/Bow_Wooden.glb",
+      "bytes": 42668,
+      "sha256": "70b781f976324b3f698cca5c6406e67c90ab44a9d1dfa80929f0dd3b56f2e26b"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/Bow_Wooden2.glb",
+      "bytes": 39308,
+      "sha256": "1d20495bc81ac76cac03e7da08695fab81b374c17370da4ec8e51bbe3668ee5d"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/LICENSE_CC0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/PROVENANCE.txt",
+      "bytes": 171,
+      "sha256": "16a7439d9a391647fc636f7f46aa86de72ab8170496b03618efd26627d54ae04"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/Spear.glb",
+      "bytes": 69892,
+      "sha256": "782d0df743960a7e5151e646be151272a30d3ed3698af4b7d1b713c41cc445f0"
+    },
+    {
+      "path": "Assets/_Project/Art/Weapons/Quaternius/ModularWeapons/UPSTREAM_LICENSES.md",
+      "bytes": 6917,
+      "sha256": "a59ca1463ae02529bc8866817aaae5891323eb8a6481959503b7530c1522798f"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/UPSTREAM_README_LICENSE.md",
+      "bytes": 2219,
+      "sha256": "69d77c39c3c05692b6a0ddbc626615d403421ab3c7b884b0a5ad4ae90368c02a"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/jump_a.ogg",
+      "bytes": 8611,
+      "sha256": "8aba76c0bedcbb0eed297d1617500b48fefc674272b168b3f06418a2ab0a940b"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/land.ogg",
+      "bytes": 5885,
+      "sha256": "145a1c17125dc4d344ac135bc5073e35ea12e19700ca30ee6e1e477010b4dca0"
+    },
+    {
+      "path": "Assets/_Project/Audio/Kenney/StarterKitFPS/walking.ogg",
+      "bytes": 53585,
+      "sha256": "51d44e4ce2e06607f7be1bb7fe60d7630c78fdbcd608e7c65d5a8910cc88680c"
+    },
+    {
+      "path": "Assets/_Project/README.md",
+      "bytes": 579,
+      "sha256": "fd43c2675ac0e4b7614a09f86f4ec3203ef8f0ed775979de27cd106ec7472f49"
+    }
+  ],
+  "totalFiles": 149,
+  "totalBytes": 35162095,
+  "formats": {
+    ".bin": 1,
+    ".fbx": 72,
+    ".glb": 49,
+    ".gltf": 1,
+    ".md": 4,
+    ".ogg": 3,
+    ".png": 8,
+    ".txt": 11
+  }
+}

@@ -1,27 +1,27 @@
 export const stages = [
   {
     title: "I · A wanderer awakens",
-    text: "Find your footing on the Forgotten Path.",
+    text: "No familiar landmarks. Only the path beneath your feet.",
     goals: ["move", "camera", "sprint", "jump", "dodge", "interact"],
   },
   {
     title: "II · What the light remembers",
-    text: "Find the broken shrine beside the path. Light the lantern [L] and examine the golden trace [R].",
+    text: "The roadside stone answers the lantern. Its meaning remains unknown.",
     goals: ["lantern", "essence"],
   },
   {
     title: "III · Beyond the light",
-    text: "A hollow sentinel stirs. Learn its wind-up; use lock-on, light and heavy strikes, a second chained strike, and dodge. This training sentinel retains 8 vitality until the defense lesson is finished.",
+    text: "A hollow sentinel stirs. Read its movements, then find your opening. Training proxy: protected vitality during lessons.",
     goals: ["lock", "light", "heavy", "combo", "combatDodge"],
   },
   {
     title: "IV · A steady hand",
-    text: "Parry just before impact, then Riposte. A last-instant parry is a Perfect Deflection.",
+    text: "The sentinel’s weapon tells you when to defend. Practice one response at a time.",
     goals: ["parry", "riposte", "perfect"],
   },
   {
     title: "V · The guardian’s echo",
-    text: "Training boss proxy: heavy strikes break poise; parry disrupts its attack. A stagger is a weak point. Below 25% health, parry or break poise to expose Judgment [F]. The training proxy retains its last vitality for the execution lesson.",
+    text: "A training echo guards the crossing. Break its resistance and bring the lantern’s power to bear. Not the final Forgotten Guardian encounter.",
     goals: ["bossPoise", "bossDisrupt", "judgment"],
   },
   {
