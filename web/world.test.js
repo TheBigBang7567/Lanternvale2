@@ -143,3 +143,27 @@ test("content IDs are unique and the specification is renderer-independent seria
   assert.deepEqual(JSON.parse(JSON.stringify(all)), all);
   assert.equal(region.implementationStatus, "design-only");
 });
+
+test("current seven public Region 01 locations map into the connected legacy survey without extra progression gates", () => {
+  assert.deepEqual(
+    region.locations.map((location) => location.name),
+    [
+      "Forest Outskirts",
+      "Forgotten Path",
+      "Forgotten Hamlet",
+      "Whispering River",
+      "Hollow Marsh",
+      "Overgrown Ruins",
+      "Ancient Grove",
+    ],
+  );
+  assert.equal(new Set(region.locations.map((l) => l.id)).size, 7);
+  for (const location of region.locations) {
+    assert.ok(location.areaIds.every((id) => areaIds.has(id)));
+    for (const id of location.routeIds || [])
+      assert.ok(region.routes.some((route) => route.id === id));
+  }
+  const grove = region.locations.find((l) => l.id === "ancient-grove");
+  assert.ok(grove.areaIds.includes(minokawa.area));
+  assert.equal(region.implementationStatus, "design-only");
+});

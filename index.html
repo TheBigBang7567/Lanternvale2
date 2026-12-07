@@ -36,6 +36,13 @@
       <span class="eyebrow" id="enemy-name">HOLLOW SENTINEL</span>
       <div class="meter enemy"><i id="enemy-health"></i></div>
       <small id="enemy-state">Beyond the light, something stirs.</small>
+      <progress
+        id="enemy-telegraph"
+        max="1"
+        value="0"
+        hidden
+        aria-label="Enemy strike wind-up"
+      ></progress>
     </section>
     <aside>
       <span class="eyebrow">01 / THE FORGOTTEN PATH</span>
@@ -85,10 +92,10 @@
       <h2>Learn the crossing.</h2>
       <p>
         Move with <b>WASD</b>, hold <b>Shift</b> to sprint, and orbit with
-        <b>right mouse drag</b>. Scroll to zoom. <b data-binding="jump">Space</b> jumps,
-        <b>R</b> interacts, <b>L</b> toggles the lantern, <b>Tab</b> locks on
-        and <b>H</b> strikes heavily. Face the sentinel and left-click to
-        strike.
+        <b>right mouse drag</b>. Scroll to zoom.
+        <b data-binding="jump">Space</b> jumps, <b>R</b> interacts,
+        <b>L</b> toggles the lantern, <b>Tab</b> locks on and <b>H</b> strikes
+        heavily. Face the sentinel and left-click to strike.
       </p>
       <p>
         Its red glow signals a wind-up. Tap <b>Q</b> just before impact to

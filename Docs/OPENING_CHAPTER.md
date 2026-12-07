@@ -1,3 +1,5 @@
+> **Region 01 scope correction:** The open world is not a linear chapter. This document concerns local onboarding/proposed content only; any implied mandatory Guardian-to-settlement chain is superseded by [the Region 01 audit](REGION01_AUDIT.md). Minokawa remains a regional milestone, not the final game boss.
+
 > **Asset follow-up:** Walking/landing now use a provisional official-source CC0 Kenney recording subset, and existing perimeter vegetation has been expanded. See [the asset acquisition report](OPENING_ASSET_ACQUISITION.md). Other production-content/audio limitations below still apply.
 
 # Lantern Vale — complete opening direction and staged implementation

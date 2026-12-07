@@ -33,6 +33,7 @@ try {
   await page.waitForTimeout(500);
   await page.keyboard.up("w");
   await page.keyboard.press(" ");
+  await page.waitForSelector('#save-menu[data-save-ready="true"]',{timeout:15000});
   await page.locator("#save-menu").click();
   await page.waitForSelector('body[data-screen="menu"]');
   const before = await page.evaluate(

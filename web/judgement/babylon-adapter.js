@@ -1,4 +1,5 @@
-import { Vector3, Ray } from "@babylonjs/core";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector.js";
+import { Ray } from "@babylonjs/core/Culling/ray.js";
 import { ExecutionSystem } from "./execution-system.js";
 import { ExecutionAnimationDriver } from "./animation-driver.js";
 import { ExecutionCameraDirector } from "./camera-director.js";

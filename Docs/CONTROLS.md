@@ -10,3 +10,5 @@ Legacy settings with a dodge binding migrate to Space jump when read. Other vali
 Historical design/milestone documents may describe dodge as it existed then; this control revision supersedes those descriptions for the current runtime.
 
 Validation: 54 automated tests pass; production build passes with the pre-existing large-bundle warning. Added tests cover defaults, legacy/custom binding migration, settings persistence, contextual jump labels and tutorial resume without dodge requirements.
+
+Combat refinement: jump and weapon/parry actions now require grounded, uncommitted state. Jump does not cancel an attack/recovery animation. Perfect deflection is optional in the defense lesson; ordinary parry/riposte remains sufficient. See [Region 01 audit](REGION01_AUDIT.md).

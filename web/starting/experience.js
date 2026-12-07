@@ -534,6 +534,11 @@ export async function createStartingExperience({ engine, canvas, api }) {
       if (mode === "game") $("pause-menu").click();
     },
     gameplayTick(dt) {
+      const ready = api.canSave();
+      $("save-menu").dataset.saveReady = String(ready);
+      $("save-menu").title = ready
+        ? "Save current progress and return to title"
+        : "Land and finish the current action before saving";
       playtime += dt;
       autoTime += dt;
       if (autoTime >= 30) {

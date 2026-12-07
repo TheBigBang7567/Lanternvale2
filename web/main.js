@@ -1,4 +1,16 @@
 import "./style.css";
+// Explicit scene registrations required when avoiding Babylon's all-features barrel.
+import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent.js";
+import "@babylonjs/core/Layers/effectLayerSceneComponent.js";
+import {
+  canCommitAction,
+  meleeContact,
+  sentinelAttack,
+  staminaAfterFrame,
+  deflectionReward,
+  postureBreakPower,
+} from "./combat/rules.js";
+import { hasMeleeLineOfSight } from "./combat/line-of-sight.js";
 import walkingUrl from "../Assets/_Project/Audio/Kenney/StarterKitFPS/walking.ogg?url";
 import landUrl from "../Assets/_Project/Audio/Kenney/StarterKitFPS/land.ogg?url";
 import { MovementFoley } from "./starting/movement-foley.js";
@@ -15,23 +27,21 @@ import { createStartingExperience } from "./starting/experience.js";
 import { Tutorial, stages } from "./starting/tutorial.js";
 import { defaults } from "./starting/settings.js";
 import { addFireflies } from "./starting/menu-scene.js";
-import {
-  Engine,
-  Scene,
-  Vector3,
-  Color3,
-  Color4,
-  ArcRotateCamera,
-  HemisphericLight,
-  DirectionalLight,
-  PointLight,
-  MeshBuilder,
-  StandardMaterial,
-  TransformNode,
-  SceneLoader,
-  ShadowGenerator,
-  GlowLayer,
-} from "@babylonjs/core";
+import { Engine } from "@babylonjs/core/Engines/engine.js";
+import { Scene } from "@babylonjs/core/scene.js";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector.js";
+import { Color3 } from "@babylonjs/core/Maths/math.color.js";
+import { Color4 } from "@babylonjs/core/Maths/math.color.js";
+import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera.js";
+import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight.js";
+import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight.js";
+import { PointLight } from "@babylonjs/core/Lights/pointLight.js";
+import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder.js";
+import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial.js";
+import { TransformNode } from "@babylonjs/core/Meshes/transformNode.js";
+import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
+import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator.js";
+import { GlowLayer } from "@babylonjs/core/Layers/glowLayer.js";
 import "@babylonjs/loaders/glTF";
 import heroUrl from "../Assets/_Project/Art/Characters/KayKit/Adventurers/Rogue_Hooded.glb?url";
 import enemyUrl from "../Assets/_Project/Art/Enemies/KayKit/Skeletons/Skeleton_Warrior.glb?url";
@@ -207,7 +217,10 @@ let player,
   deadShown = false;
 let encounterSerial = 0,
   postureBrokenUntil = 0,
-  disruptedUntil = 0;
+  disruptedUntil = 0,
+  enemyAttack = null,
+  enemyAttackIndex = 0,
+  lastStaminaSpentAt = -10;
 const counter = new CounterWindow(),
   keys = new Set();
 let judgement;
@@ -432,6 +445,35 @@ function facingDot() {
     ),
   );
 }
+function readyForCommittedAction() {
+  return canCommitAction({
+    alive: hp > 0,
+    grounded: player.root.position.y <= 0.01 && verticalVelocity === 0,
+    attacking: !!attack,
+    now: time,
+    busyUntil,
+    recoveryUntil,
+  });
+}
+function contact(attacker, target, reach, halfAngle = Math.PI / 2) {
+  return meleeContact({
+    attacker: attacker.position,
+    target: target.position,
+    heading: attacker.rotation.y,
+    reach,
+    halfAngle,
+    clearLine: hasMeleeLineOfSight(scene, attacker, target, [
+      ring,
+      impactOrb,
+      essence,
+      ...carriedLantern.getChildMeshes(),
+    ]),
+  });
+}
+function spendStamina(amount) {
+  stamina -= amount;
+  lastStaminaSpentAt = time;
+}
 function hitFoe(damage) {
   if (enemyHp <= 0 || tutorial.stage < 2) return;
   impactFeedback(280);
@@ -443,7 +485,9 @@ function hitFoe(damage) {
   if (boss && !execution) {
     poise = Math.max(0, poise - (attack?.heavy ? 45 : 12));
     if (poise === 0) {
+      power = postureBreakPower(power);
       record("bossPoise");
+      notice("POISE BROKEN · LANTERN REKINDLED", 1.5);
       postureBrokenUntil = time + 10;
       enemyUntil = time + 2.5;
       vulnerableUntil = time + 3;
@@ -491,7 +535,7 @@ function action(name) {
         power = Math.min(100, power + 30);
         record("essence");
         notice("Lantern Essence · a memory returns.", 3);
-      } else if (boss && power >= 15 && distance() < 3.5) {
+      } else if (boss && lanternOn && power >= 15 && distance() < 3.5) {
         power -= 15;
         enemyPhase = "stagger";
         enemyUntil = time + 1.5;
@@ -509,7 +553,7 @@ function action(name) {
     notice(lanternOn ? "The lantern wakes." : "The lantern rests.");
     return;
   }
-  if (name === "jump" && player.root.position.y <= 0.01) {
+  if (name === "jump" && readyForCommittedAction()) {
     verticalVelocity = 5.3;
     record("jump");
     animate(player, "Jump_Start");
@@ -530,10 +574,10 @@ function action(name) {
       );
     return;
   }
-  if (time < busyUntil || time < recoveryUntil) return;
+  if (!readyForCommittedAction()) return;
   if (name === "parry") {
     if (stamina < 10) return;
-    stamina -= 10;
+    spendStamina(10);
     parryStarted = time;
     parryUntil = time + (activeSettings.assistance ? 0.34 : 0.22);
     recoveryUntil = time + 0.58;
@@ -543,7 +587,7 @@ function action(name) {
   }
   if (name === "attack" && time >= nextStrike) {
     if (stamina < 12) return;
-    stamina -= 12;
+    spendStamina(12);
     record("light");
     comboCount = time - lastLight < 1.4 ? comboCount + 1 : 1;
     lastLight = time;
@@ -563,7 +607,7 @@ function action(name) {
   }
   if (name === "heavy" && time >= nextStrike) {
     if (stamina < 28) return;
-    stamina -= 28;
+    spendStamina(28);
     record("heavy");
     nextStrike = time + 1.05;
     busyUntil = time + 0.95;
@@ -597,6 +641,12 @@ function reset() {
   judgement?.cancel("encounter-reset");
   encounterSerial++;
   postureBrokenUntil = disruptedUntil = 0;
+  enemyAttack = null;
+  enemyAttackIndex = 0;
+  lastStaminaSpentAt = time;
+  comboCount = 0;
+  lastLight = -10;
+  parryStarted = -10;
   stamina = 100;
   verticalVelocity = 0;
   locked = false;
@@ -623,7 +673,19 @@ function update(dt) {
   const movementStartX = player.root.position.x,
     movementStartZ = player.root.position.z;
   time += dt;
-  stamina = Math.min(100, stamina + dt * 17);
+  stamina = staminaAfterFrame({
+    stamina,
+    dt,
+    now: time,
+    lastSpentAt: lastStaminaSpentAt,
+    sprinting:
+      pressed("sprint") &&
+      (pressed("forward") ||
+        pressed("back") ||
+        pressed("left") ||
+        pressed("right")),
+    committed: !!attack || time < recoveryUntil || time < parryUntil,
+  });
   verticalVelocity -= dt * 15;
   player.root.position.y = Math.max(
     0,
@@ -656,20 +718,27 @@ function update(dt) {
         dir.normalize();
         record("move");
         if (pressed("sprint") && stamina > 5) {
-          stamina = Math.max(0, stamina - dt * 27);
+          spendStamina(Math.min(stamina, dt * 27));
           record("sprint");
         }
         player.root.position.addInPlace(
           dir.scale(dt * (pressed("sprint") && stamina > 5 ? 5.3 : 3.2)),
         );
         player.root.rotation.y = Math.atan2(dir.x, dir.z);
+        if (player.root.position.y > 0.01) animate(player, "Jump_Idle", true);
+        else
+          animate(
+            player,
+            "Running_A",
+            true,
+            pressed("sprint") && stamina > 5 ? 1.4 : 1,
+          );
+      } else if (!attack)
         animate(
           player,
-          "Running_A",
+          player.root.position.y > 0.01 ? "Jump_Idle" : "Idle",
           true,
-          pressed("sprint") && stamina > 5 ? 1.4 : 1,
         );
-      } else if (!attack) animate(player, "Idle", true);
     }
     const pos = player.root.position;
     const radial = Math.hypot(pos.x, pos.z);
@@ -683,14 +752,14 @@ function update(dt) {
         time - attack.start >= attack.impacts[attack.index]
       ) {
         attack.index++;
-        if (distance() <= attack.reach && facingDot() > 0.1) {
+        if (contact(player.root, foe.root, attack.reach, Math.acos(0.1))) {
           hitFoe(attack.damage);
           if (attack.riposte) record("riposte");
         }
       }
       if (time - attack.start >= attack.duration) attack = null;
     }
-    face(foe, player.root.position);
+    if (enemyPhase !== "windup") face(foe, player.root.position);
     if (enemyPhase === "stagger" && time >= enemyUntil) enemyPhase = "approach";
     if (tutorial.stage >= 2 && enemyHp > 0 && enemyPhase === "approach") {
       if (distanceNow > 2) {
@@ -701,16 +770,25 @@ function update(dt) {
         animate(foe, "Walking_A", true);
       } else if (time >= enemyUntil) {
         enemyPhase = "windup";
-        enemyUntil = time + (boss && enemyHp <= 50 ? 0.58 : 0.85);
-        animate(foe, "1H_Melee_Attack", false, 0.65);
+        enemyAttack = sentinelAttack(enemyAttackIndex++, boss && enemyHp <= 50);
+        enemyUntil = time + enemyAttack.windup;
+        animate(foe, "Block", true); // Stable wind-up pose; strike source motion starts at release.
+        notice(
+          enemyAttack.label + " · reposition or parry",
+          enemyAttack.windup,
+        );
       }
     } else if (enemyPhase === "windup" && time >= enemyUntil) {
-      if (distance() <= 2.7) {
+      const strike = enemyAttack || sentinelAttack(0);
+      animate(foe, strike.clip, false, 0.85);
+      if (contact(foe.root, player.root, strike.reach, strike.halfAngle)) {
         if (canParry(time, parryUntil, facingDot())) {
           const wasBoss = boss;
-          counter.open(foe, time, 1.1);
+          const reward = deflectionReward(time, parryStarted);
+          counter.open(foe, time, reward.counterSeconds);
+          power = Math.min(100, power + reward.lanternPower);
           record("parry");
-          if (time - parryStarted <= 0.08) record("perfect");
+          if (reward.perfect) record("perfect");
           if (wasBoss) {
             record("bossDisrupt");
             disruptedUntil = time + 10;
@@ -721,14 +799,19 @@ function update(dt) {
           recoveryUntil = 0;
           parryUntil = 0;
           animate(foe, "Hit_B");
-          notice("PARRIED · E TO RIPOSTE", 1.1);
+          notice(
+            reward.perfect
+              ? "PERFECT DEFLECTION · +8 LANTERN · RIPOSTE"
+              : "PARRIED · RIPOSTE",
+            reward.counterSeconds,
+          );
           impactFeedback(950);
           pulseUntil = time + 0.12;
           impactOrb.position
             .copyFrom(foe.root.position)
             .addInPlace(new Vector3(0, 1, 0));
         } else {
-          hp = Math.max(0, hp - 18);
+          hp = Math.max(0, hp - strike.damage);
           counter.clear();
           attack = null;
           recoveryUntil = time + 0.3;
@@ -738,11 +821,11 @@ function update(dt) {
             3,
           );
           enemyPhase = "recover";
-          enemyUntil = time + 1.3;
+          enemyUntil = time + strike.recovery;
         }
       } else {
         enemyPhase = "recover";
-        enemyUntil = time + 0.8;
+        enemyUntil = time + strike.recovery;
       }
     } else if (enemyPhase === "recover" && time >= enemyUntil)
       enemyPhase = "approach";
@@ -797,9 +880,14 @@ function update(dt) {
   $("power-value").textContent = power;
   $("counter").classList.toggle("available", counter.available(foe, time));
   $("judge").classList.toggle("available", availableJudgment());
+  $("enemy-telegraph").hidden = enemyPhase !== "windup";
+  $("enemy-telegraph").value =
+    enemyPhase === "windup" && enemyAttack
+      ? Math.max(0, Math.min(1, 1 - (enemyUntil - time) / enemyAttack.windup))
+      : 0;
   $("enemy-state").textContent =
     enemyPhase === "windup"
-      ? "INCOMING · PARRY AT IMPACT"
+      ? `${enemyAttack?.label || "INCOMING"} · MOVE OR PARRY AT RELEASE`
       : enemyPhase === "stagger"
         ? "STAGGERED · COUNTER WINDOW"
         : enemyHp === 0
@@ -1080,7 +1168,14 @@ async function boot() {
           paused = value;
         },
         canSave() {
-          return hp > 0 && !execution;
+          return (
+            hp > 0 &&
+            !execution &&
+            !attack &&
+            time >= busyUntil &&
+            time >= recoveryUntil &&
+            player.root.position.y <= 0.01
+          );
         },
         applySettings(settings) {
           activeSettings = settings;
@@ -1139,7 +1234,7 @@ async function boot() {
         load(data) {
           reset();
           tutorial = new Tutorial(data.tutorial);
-          hp = data.player.health || 100;
+          hp = data.player.health;
           power = data.player.power;
           stamina = data.player.stamina;
           player.root.position.copyFromFloats(...data.player.position);
@@ -1189,7 +1284,12 @@ async function boot() {
         endOpening() {
           $("notice").textContent = "";
           noticeUntil = 0;
-          animate(player, "Idle", true);
+          animate(player, hp > 0 ? "Idle" : "Death_A_Pose", hp > 0);
+          if (hp <= 0)
+            notice(
+              "Your saved light has faded. Reset the encounter to recover.",
+              5,
+            );
           camera.lowerRadiusLimit = 4;
           camera.alpha = -Math.PI / 2;
           camera.beta = 1.12;

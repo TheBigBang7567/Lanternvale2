@@ -1,18 +1,16 @@
 import { mountHipLantern } from "./lantern-mount.js";
-import {
-  Scene,
-  Color3,
-  Color4,
-  Vector3,
-  ArcRotateCamera,
-  HemisphericLight,
-  PointLight,
-  MeshBuilder,
-  StandardMaterial,
-  SceneLoader,
-  TransformNode,
-  GlowLayer,
-} from "@babylonjs/core";
+import { Scene } from "@babylonjs/core/scene.js";
+import { Color3 } from "@babylonjs/core/Maths/math.color.js";
+import { Color4 } from "@babylonjs/core/Maths/math.color.js";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector.js";
+import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera.js";
+import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight.js";
+import { PointLight } from "@babylonjs/core/Lights/pointLight.js";
+import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder.js";
+import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial.js";
+import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
+import { TransformNode } from "@babylonjs/core/Meshes/transformNode.js";
+import { GlowLayer } from "@babylonjs/core/Layers/glowLayer.js";
 import heroUrl from "../../Assets/_Project/Art/Characters/KayKit/Adventurers/Rogue_Hooded.glb?url";
 import treeUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/tree_oak.glb?url";
 import rockUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/rock_largeA.glb?url";
