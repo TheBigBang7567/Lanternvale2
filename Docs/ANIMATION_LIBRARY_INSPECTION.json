@@ -1,0 +1,192 @@
+{
+  "source": "Assets/_Project/Animations/ThirdParty/Quaternius/UAL_Standard/AnimationLibrary_Godot_Standard.gltf",
+  "skins": 1,
+  "clips": [
+    {
+      "name": "A_TPose",
+      "duration_seconds": 0.1667
+    },
+    {
+      "name": "Crouch_Fwd_Loop",
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "Crouch_Idle_Loop",
+      "duration_seconds": 2.9167
+    },
+    {
+      "name": "Dance_Loop",
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "Death01",
+      "duration_seconds": 2.375
+    },
+    {
+      "name": "Driving_Loop",
+      "duration_seconds": 1.6667
+    },
+    {
+      "name": "Fixing_Kneeling",
+      "duration_seconds": 5.1667
+    },
+    {
+      "name": "Hit_Chest",
+      "duration_seconds": 0.3333
+    },
+    {
+      "name": "Hit_Head",
+      "duration_seconds": 0.4167
+    },
+    {
+      "name": "Idle_Loop",
+      "duration_seconds": 2.5
+    },
+    {
+      "name": "Idle_Talking_Loop",
+      "duration_seconds": 2.9167
+    },
+    {
+      "name": "Idle_Torch_Loop",
+      "duration_seconds": 1.25
+    },
+    {
+      "name": "Interact",
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "Jog_Fwd_Loop",
+      "duration_seconds": 0.9167
+    },
+    {
+      "name": "Jump_Land",
+      "duration_seconds": 1.25
+    },
+    {
+      "name": "Jump_Loop",
+      "duration_seconds": 2.5
+    },
+    {
+      "name": "Jump_Start",
+      "duration_seconds": 1.3333
+    },
+    {
+      "name": "PickUp_Table",
+      "duration_seconds": 0.8333
+    },
+    {
+      "name": "Pistol_Aim_Down",
+      "duration_seconds": 0.1667
+    },
+    {
+      "name": "Pistol_Aim_Neutral",
+      "duration_seconds": 0.1667
+    },
+    {
+      "name": "Pistol_Aim_Up",
+      "duration_seconds": 0.1667
+    },
+    {
+      "name": "Pistol_Idle_Loop",
+      "duration_seconds": 1.6667
+    },
+    {
+      "name": "Pistol_Reload",
+      "duration_seconds": 1.6667
+    },
+    {
+      "name": "Pistol_Shoot",
+      "duration_seconds": 0.625
+    },
+    {
+      "name": "Punch_Cross",
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "Punch_Enter",
+      "duration_seconds": 0.8333
+    },
+    {
+      "name": "Punch_Jab",
+      "duration_seconds": 0.8333
+    },
+    {
+      "name": "Push_Loop",
+      "duration_seconds": 2.6667
+    },
+    {
+      "name": "Roll",
+      "duration_seconds": 1.4583
+    },
+    {
+      "name": "Roll_RM",
+      "duration_seconds": 1.4583
+    },
+    {
+      "name": "Sitting_Enter",
+      "duration_seconds": 1.2917
+    },
+    {
+      "name": "Sitting_Exit",
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "Sitting_Idle_Loop",
+      "duration_seconds": 1.6667
+    },
+    {
+      "name": "Sitting_Talking_Loop",
+      "duration_seconds": 2.9167
+    },
+    {
+      "name": "Spell_Simple_Enter",
+      "duration_seconds": 0.5
+    },
+    {
+      "name": "Spell_Simple_Exit",
+      "duration_seconds": 0.4167
+    },
+    {
+      "name": "Spell_Simple_Idle_Loop",
+      "duration_seconds": 2.0833
+    },
+    {
+      "name": "Spell_Simple_Shoot",
+      "duration_seconds": 0.5
+    },
+    {
+      "name": "Sprint_Loop",
+      "duration_seconds": 0.6667
+    },
+    {
+      "name": "Swim_Fwd_Loop",
+      "duration_seconds": 1.3333
+    },
+    {
+      "name": "Swim_Idle_Loop",
+      "duration_seconds": 3.3333
+    },
+    {
+      "name": "Sword_Attack",
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "Sword_Attack_RM",
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "Sword_Idle",
+      "duration_seconds": 1.6667
+    },
+    {
+      "name": "Walk_Formal_Loop",
+      "duration_seconds": 1.3333
+    },
+    {
+      "name": "Walk_Loop",
+      "duration_seconds": 1.3333
+    }
+  ],
+  "unity_integration": "Not started",
+  "scope": "Buffer ranges and animation input timelines only; no visual, skin deformation or retarget tests."
+}

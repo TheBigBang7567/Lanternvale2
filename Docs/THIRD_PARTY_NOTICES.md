@@ -44,3 +44,6 @@ License text preserved as `LICENSE_Kenney_*_CC0.txt` in each kit folder. Kenney 
 > Lantern Vale uses free game assets by KayKit (Kay Lousberg), Kenney, Quaternius, Poly Haven, Adobe Mixamo, and Poly Pizza contributors, under CC0 / QAL / Adobe Mixamo terms. See Docs/THIRD_PARTY_NOTICES.md.
 
 **Credit correction:** The suggested credits line above is a template only. At present only KayKit and Kenney assets have been acquired; do not credit other libraries as used until actually incorporated. Mirror copies have not been compared byte-for-byte with official Kenney downloads.
+
+## Quaternius — additional acquired CC0 files (2026-12-07)
+Modular Weapons Pack: Spear, Bow_Wooden, Bow_Wooden2, Arrow. Universal Animation Library **free Standard**: glTF/BIN, 46 clips. Creator: Quaternius. CC0 1.0; no required attribution. Independent original-page license checks and mirror provenance are detailed in [the acquisition update](ASSET_DOWNLOAD_UPDATE.md). These are acquired candidates, not Unity-tested assets. Previous statements that all Quaternius content is undownloaded describe the initial snapshot only.

@@ -12,3 +12,7 @@ python3 Tools/download_assets.py --check
 ```
 
 All art is pending visual approval; KayKit/Kenney may be too cartoonish for final semi-realistic production art. Bosses, modular armor, spear/longbow and several motion categories remain gaps. Discovery leads do not constitute verified downloadable assets.
+
+Latest: [additional weapon and animation downloads](Docs/ASSET_DOWNLOAD_UPDATE.md). Four Quaternius weapon GLBs and the 46-clip free UAL Standard glTF/BIN acquired; all pending visual/Unity approval. Run `python3 Tools/validate_animation_library.py` for the additional animation-file checks.
+
+Signature combat implementation: [Riposte & Lantern's Judgment setup and pending validation](Docs/SIGNATURE_COMBAT.md). New isolated C# components and tests are provided; authored animation clips and Unity integration/testing remain pending.
