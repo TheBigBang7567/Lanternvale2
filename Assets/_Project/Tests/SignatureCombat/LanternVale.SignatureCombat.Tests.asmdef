@@ -1,6 +1,0 @@
-{
-  "name": "LanternVale.SignatureCombat.Tests",
-  "references": ["LanternVale.SignatureCombat"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"]
-}

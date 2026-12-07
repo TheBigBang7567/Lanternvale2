@@ -1,18 +1,35 @@
-# Lantern Vale
+# Lantern Vale — Babylon.js
 
-Free-asset research, a curated CC0 prototype library, and modular Unity C# integration scaffolds for a Visayan-folklore dark fantasy RPG.
+A JavaScript browser combat prototype: a hooded wanderer, lantern-lit forest crossing and skeleton opponent. Babylon.js is now the active engine. **The Unity C# runtime and Unity tests have been removed at the user's request**, not maintained as a parallel implementation. Recover the original source from Git history before this migration.
 
-**Status:** 125 model/texture files passed limited offline checks. **No Unity imports, C# compilation, prefab configuration or gameplay tests have run.** This checkout is not yet a Unity project.
+## Run
 
-Start with [the discovery report](Docs/ASSET_DISCOVERY_REPORT.md), especially its final audit. See [the registry](Docs/ASSET_REGISTRY.csv), [exact file inventory](Docs/FILE_INVENTORY.csv), [license notices](Docs/THIRD_PARTY_NOTICES.md), and [Unity setup checklist](Docs/UNITY_IMPORT_GUIDE.md).
+Requires Node.js 20.19+ or 22.12+ (Node 22.22 used here).
 
 ```sh
-python3 Tools/validate_assets.py
-python3 Tools/download_assets.py --check
+npm ci
+npm run dev
 ```
 
-All art is pending visual approval; KayKit/Kenney may be too cartoonish for final semi-realistic production art. Bosses, modular armor, spear/longbow and several motion categories remain gaps. Discovery leads do not constitute verified downloadable assets.
+Open the displayed address. Production: `npm run build` outputs `dist/`; `npm run preview` serves it. On Vercel use Vite, build `npm run build`, output `dist`. No backend, credentials or database required. Deployment is not automatic and has not been performed.
 
-Latest: [additional weapon and animation downloads](Docs/ASSET_DOWNLOAD_UPDATE.md). Four Quaternius weapon GLBs and the 46-clip free UAL Standard glTF/BIN acquired; all pending visual/Unity approval. Run `python3 Tools/validate_animation_library.py` for the additional animation-file checks.
+## Controls
+WASD moves, Shift sprints, right mouse drag orbits, wheel zooms. Left click strikes, Q parries, E consumes a successful parry's counter, Space dodges, F triggers eligible practice Judgment. P/Escape pauses. Controls dialog, encounter reset and clickable actions are on screen. Keyboard/mouse desktop play is the primary target; mobile has action buttons but no movement joystick.
 
-Signature combat implementation: [Riposte & Lantern's Judgment setup and pending validation](Docs/SIGNATURE_COMBAT.md). New isolated C# components and tests are provided; authored animation clips and Unity integration/testing remain pending.
+## Included
+- Third-person movement and arena boundary, imported KayKit GLB player/enemy with embedded clips.
+- Enemy approach/wind-up/strike/recovery/stagger/death loop and vitality UI.
+- Directional timed parry, failed recovery, one-use expiring Riposte, five counter timing/damage disciplines.
+- Separate opt-in **Judgment practice proxy** mode: below 25% HP plus a successful parry opens vulnerability; nearby F spends lantern power and runs a timed browser cinematic.
+- Warm lanterns vs cool fog, procedural environment, local synthesized impact audio, brief hit-stop, pause/reset.
+- No character customization and no kill counters.
+
+## Honest scope
+This is a small browser reimplementation, **not an automatic line-for-line conversion or full parity port of all previous Unity components**. Chest/door/inventory, modular attachment/pooling APIs and complete player/enemy content are not implemented in the browser slice. Unity scripts were removed rather than left as misleading active systems. Earlier Unity guides/reports under Docs are historical reference, not instructions for the current application.
+
+Weapon selection changes motion-family/timing/damage; it does not equip five finished weapon models. Imported animations are provisional source motions, not authored Riposte clips. Judgment uses a clearly labeled skeleton training proxy, procedural lantern pulse, existing spellcast motion and camera orbit—not an approved boss or synchronized final execution performance. No final-art approval is implied.
+
+## Validation
+`npm test` runs deterministic combat-rule tests and actual Babylon NullEngine GLB-import smoke tests. NullEngine does not validate rendered visuals or browser inputs. `npm run build` bundles production assets. Full WebGL browser playtesting remains pending unless separately recorded.
+
+Assets retain their source paths/licenses in `Assets/_Project/Art/`. Registry, provenance and SHA-256 inventory are in Docs. Runtime uses Rogue_Hooded and Skeleton_Warrior by **Kay Lousberg / KayKit**, CC0; the other downloaded assets remain available for future browser work. See [license notices](Docs/THIRD_PARTY_NOTICES.md).
