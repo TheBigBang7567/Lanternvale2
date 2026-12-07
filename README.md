@@ -47,3 +47,7 @@ Validation: 16 automated tests passed and a real Chromium WebGL menu/save/settin
 [**The Veiled Watershed region design**](Docs/FIRST_REGION_DESIGN.md) defines seven connected subareas, settlements, a day/dusk/night ecosystem, resource economy, quest structure, and **Minokawa as the first major regional boss**. Renderer-independent definitions are in `web/world/region-data.js`, with graph/reference/recipe/boss-contract tests in `web/world.test.js`.
 
 This is a **design/data milestone**, not a playable open-world expansion. The existing Forgotten Path study remains the running game. No final Minokawa asset, new enemy rigs, NPC services, world map, time-of-day simulation or Three.js runtime is claimed implemented by this milestone.
+
+### Lantern’s Judgement milestone
+
+The Babylon training proxy now uses a modular, animation-event-driven execution coordinator with guarded availability, cinematic presentation, cancellation cleanup and once-only defeat. Five existing weapon disciplines have **source-motion blockouts**, not final paired performances. Minokawa has a separate **disabled avian specification**; no playable giant-bird execution or production rewards are claimed. See [implementation, validation and remaining acceptance gates](Docs/LANTERNS_JUDGEMENT.md).
