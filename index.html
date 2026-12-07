@@ -1,11 +1,116 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b20"><title>Lantern Vale — The Hollow Crossing</title></head><body>
-<canvas id="game" aria-label="Lantern Vale third-person combat arena"></canvas>
-<div id="loading"><span class="eyebrow">LANTERN VALE / PLAYABLE STUDY 01</span><h1>The Hollow<br><em>Crossing.</em></h1><p id="load-message">Lighting the way…</p></div>
-<header><a class="brand" href="#">✧ <span>LANTERN VALE<small>THE HOLLOW CROSSING</small></span></a><span class="build-tag">BROWSER PROTOTYPE <i></i></span><button id="help">CONTROLS <span>?</span></button></header>
-<section id="player-hud"><span class="eyebrow">THE WANDERER</span><div class="meter"><i id="health"></i></div><div class="meter energy"><i id="energy"></i></div><small>VITALITY <b id="hp-value">100</b><span> LANTERN <b id="power-value">100</b></span></small></section>
-<section id="enemy-hud"><span class="eyebrow" id="enemy-name">HOLLOW SENTINEL</span><div class="meter enemy"><i id="enemy-health"></i></div><small id="enemy-state">Beyond the light, something stirs.</small></section>
-<aside><span class="eyebrow">01 / THE CROSSING</span><h2>Hold your light.</h2><p>Read the sentinel’s wind-up.<br>Parry at the moment of impact.</p><div class="divider"></div><label for="weapon">COUNTER DISCIPLINE</label><select id="weapon"><option value="daggers">Twin daggers</option><option value="greatsword">Greatsword</option><option value="spear">Iron spear</option><option value="staff">Lantern staff</option><option value="bow">Longbow · close counter</option></select><label class="practice"><input id="boss-mode" type="checkbox"> Judgment practice proxy</label><p class="muted">Gameplay study · not final art<br>Weapon disciplines change timing and damage; equipped meshes are provisional.</p></aside>
-<div id="notice" role="status" aria-live="polite"></div><div id="crosshair">·</div>
-<footer><div><span class="key">W A S D</span> MOVE <span class="key">RMB + DRAG</span> ORBIT <span class="key">SHIFT</span> SPRINT</div><div id="actions"><button data-action="attack"><kbd>LMB</kbd> Strike</button><button data-action="parry"><kbd>Q</kbd> Parry</button><button data-action="riposte" id="counter"><kbd>E</kbd> Riposte</button><button data-action="dodge"><kbd>SPACE</kbd> Dodge</button><button data-action="judgment" id="judge"><kbd>F</kbd> Judgment</button></div><div class="footnote">✧ WARM LIGHT. STEADY HANDS. <button id="reset">RESET ENCOUNTER ↺</button></div></footer>
-<dialog id="instructions"><span class="eyebrow">A LIGHT IN THE DARK</span><h2>Learn the crossing.</h2><p>Move with <b>WASD</b>, hold <b>Shift</b> to sprint, and orbit with <b>right mouse drag</b>. Scroll to zoom. Face the sentinel and left-click to strike.</p><p>Its red glow signals a wind-up. Tap <b>Q</b> just before impact to parry, then <b>E</b> within the golden counter window. <b>Space</b> dodges.</p><p>Enable <b>Judgment practice proxy</b> to test the execution: lower the proxy below 25% health, parry it, then press <b>F</b> nearby. This skeleton is a labeled test proxy, not an approved boss model.</p><p>Five counter disciplines use distinct timing and damage profiles. Bespoke weapon animations, equipment and cinematic performances are not finished. No kill tracking or character customization.</p><p class="muted">Models: KayKit / Kay Lousberg, CC0. Unity C# source is preserved. Click the arena to restore keyboard focus. P or Escape pauses.</p><button id="close-help">ENTER THE CROSSING →</button></dialog>
-<script type="module" src="/web/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b20" />
+    <title>Lantern Vale — The Forgotten Path</title>
+  </head>
+  <body>
+    <canvas
+      id="game"
+      aria-label="Lantern Vale third-person combat arena"
+    ></canvas>
+    <div id="loading">
+      <span class="eyebrow">LANTERN VALE / PLAYABLE STUDY 01</span>
+      <h1>The Hollow<br /><em>Crossing.</em></h1>
+      <p id="load-message">Lighting the way…</p>
+    </div>
+    <header>
+      <a class="brand" href="#"
+        >✧ <span>LANTERN VALE<small>THE FORGOTTEN PATH</small></span></a
+      ><span class="build-tag">BROWSER PROTOTYPE <i></i></span
+      ><button id="help">CONTROLS <span>?</span></button>
+    </header>
+    <section id="player-hud">
+      <span class="eyebrow">THE WANDERER</span>
+      <div class="meter"><i id="health"></i></div>
+      <div class="meter energy"><i id="energy"></i></div>
+      <small
+        >VITALITY <b id="hp-value">100</b
+        ><span> LANTERN <b id="power-value">100</b></span></small
+      >
+    </section>
+    <section id="enemy-hud">
+      <span class="eyebrow" id="enemy-name">HOLLOW SENTINEL</span>
+      <div class="meter enemy"><i id="enemy-health"></i></div>
+      <small id="enemy-state">Beyond the light, something stirs.</small>
+    </section>
+    <aside>
+      <span class="eyebrow">01 / THE FORGOTTEN PATH</span>
+      <h2>Hold your light.</h2>
+      <p>Read the sentinel’s wind-up.<br />Parry at the moment of impact.</p>
+      <div class="divider"></div>
+      <label for="weapon">COUNTER DISCIPLINE</label
+      ><select id="weapon">
+        <option value="daggers">Twin daggers</option>
+        <option value="greatsword">Greatsword</option>
+        <option value="spear">Iron spear</option>
+        <option value="staff">Lantern staff</option>
+        <option value="bow">Longbow · close counter</option></select
+      ><label class="practice"
+        ><input id="boss-mode" type="checkbox" /> Judgment practice proxy</label
+      >
+      <p class="muted">
+        Gameplay study · not final art<br />Weapon disciplines change timing and
+        damage; equipped meshes are provisional.
+      </p>
+    </aside>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="crosshair">·</div>
+    <footer>
+      <div>
+        <span class="key">W A S D</span> MOVE
+        <span class="key">RMB + DRAG</span> ORBIT
+        <span class="key">SHIFT</span> SPRINT
+      </div>
+      <div id="actions">
+        <button data-action="attack"><kbd>LMB</kbd> Strike</button
+        ><button data-action="heavy"><kbd>H</kbd> Heavy</button
+        ><button data-action="parry"><kbd>Q</kbd> Parry</button
+        ><button data-action="riposte" id="counter"><kbd>E</kbd> Riposte</button
+        ><button data-action="dodge"><kbd>SPACE</kbd> Dodge</button
+        ><button data-action="judgment" id="judge">
+          <kbd>F</kbd> Judgment
+        </button>
+      </div>
+      <div class="footnote">
+        ✧ WARM LIGHT. STEADY HANDS.
+        <button id="reset">RESET ENCOUNTER ↺</button>
+      </div>
+    </footer>
+    <dialog id="instructions">
+      <span class="eyebrow">A LIGHT IN THE DARK</span>
+      <h2>Learn the crossing.</h2>
+      <p>
+        Move with <b>WASD</b>, hold <b>Shift</b> to sprint, and orbit with
+        <b>right mouse drag</b>. Scroll to zoom. <b>J</b> jumps,
+        <b>R</b> interacts, <b>L</b> toggles the lantern, <b>Tab</b> locks on
+        and <b>H</b> strikes heavily. Face the sentinel and left-click to
+        strike.
+      </p>
+      <p>
+        Its red glow signals a wind-up. Tap <b>Q</b> just before impact to
+        parry, then <b>E</b> within the golden counter window.
+        <b>Space</b> dodges.
+      </p>
+      <p>
+        The guided guardian training proxy tests the execution: lower the proxy
+        below 25% health, parry it, then press <b>F</b> nearby. This skeleton is
+        a labeled test proxy, not an approved boss model.
+      </p>
+      <p>
+        Five counter disciplines use distinct timing and damage profiles.
+        Bespoke weapon animations, equipment and cinematic performances are not
+        finished. No kill tracking or character customization.
+      </p>
+      <p class="muted">
+        Models: KayKit / Kay Lousberg, CC0. Babylon.js / JavaScript runtime.
+        Click the arena to restore keyboard focus. P or Escape opens the pause
+        menu. Key bindings can be changed in Settings.
+      </p>
+      <button id="close-help">ENTER THE FORGOTTEN PATH →</button>
+    </dialog>
+    <script type="module" src="/web/main.js"></script>
+  </body>
+</html>

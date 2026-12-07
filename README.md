@@ -33,3 +33,11 @@ Weapon selection changes motion-family/timing/damage; it does not equip five fin
 `npm test` runs deterministic combat-rule tests and actual Babylon NullEngine GLB-import smoke tests. NullEngine does not validate rendered visuals or browser inputs. `npm run build` bundles production assets. Full WebGL browser playtesting remains pending unless separately recorded.
 
 Assets retain their source paths/licenses in `Assets/_Project/Art/`. Registry, provenance and SHA-256 inventory are in Docs. Runtime uses Rogue_Hooded and Skeleton_Warrior by **Kay Lousberg / KayKit**, CC0; the other downloaded assets remain available for future browser work. See [license notices](Docs/THIRD_PARTY_NOTICES.md).
+
+## Starting experience — The Forgotten Path
+
+The application now opens on a separate real-time 3D main-menu scene. New Game, Continue, three local save slots, tabbed persistent settings, credits, browser-safe exit, skippable Awakening, and guided tutorial objectives are provided. **See [implementation and test status](Docs/STARTING_EXPERIENCE.md)** for authoritative current behavior; this supersedes earlier prototype-control/validation notes above.
+
+Defaults added: J jump, R interact, L lantern, Tab lock-on, H heavy strike; existing WASD/Shift/Space/Q/E/F controls remain. P/Escape opens the pause menu. Save & Main Menu is at top right. Settings can rebind the keys.
+
+Validation: 16 automated tests passed and a real Chromium WebGL menu/save/settings/opening smoke passed with no page errors. The complete combat tutorial and performance targets are not yet acceptance-tested. No final boss asset, finished cinematic animation, character customization or kill tracking is claimed.
