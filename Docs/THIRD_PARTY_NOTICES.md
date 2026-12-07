@@ -47,3 +47,7 @@ License text preserved as `LICENSE_Kenney_*_CC0.txt` in each kit folder. Kenney 
 
 ## Quaternius — additional acquired CC0 files (2026-12-07)
 Modular Weapons Pack: Spear, Bow_Wooden, Bow_Wooden2, Arrow. Universal Animation Library **free Standard**: glTF/BIN, 46 clips. Creator: Quaternius. CC0 1.0; no required attribution. Independent original-page license checks and mirror provenance are detailed in [the acquisition update](ASSET_DOWNLOAD_UPDATE.md). These are acquired candidates, not Unity-tested assets. Previous statements that all Quaternius content is undownloaded describe the initial snapshot only.
+
+## Kenney — movement Foley from official Starter Kit FPS (2026-12-07)
+
+Original `walking.ogg`, `land.ogg`, and `jump_a.ogg` acquired from **KenneyNL/Starter-Kit-FPS**, revision `185fd2326d74a5cf858cffc616f87cf9696f9cc0`. The upstream README explicitly places sound effects under **CC0**; its full license declaration is preserved at `Assets/_Project/Audio/Kenney/StarterKitFPS/UPSTREAM_README_LICENSE.md`. No source code, sprites or models from that repository were copied. SHA256 and upstream Git blob hashes are recorded in `Tools/opening_audio_manifest.json`. Walking/landing are provisional generic movement Foley; jump remains an acquired, unused candidate. No final acoustic/style approval is implied.

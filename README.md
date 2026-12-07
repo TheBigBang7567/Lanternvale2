@@ -51,3 +51,11 @@ This is a **design/data milestone**, not a playable open-world expansion. The ex
 ### Lantern’s Judgement milestone
 
 The Babylon training proxy now uses a modular, animation-event-driven execution coordinator with guarded availability, cinematic presentation, cancellation cleanup and once-only defeat. Five existing weapon disciplines have **source-motion blockouts**, not final paired performances. Minokawa has a separate **disabled avian specification**; no playable giant-bird execution or production rewards are claimed. See [implementation, validation and remaining acceptance gates](Docs/LANTERNS_JUDGEMENT.md).
+
+### Revised opening chapter — staged implementation
+
+[Complete opening direction and delivery boundaries](Docs/OPENING_CHAPTER.md): title → async journey loading → source-motion awakening → forest/creature/shrine/introductory guardian → Last Hearth → nonlinear regional exploration. **Only the loading/awakening/contextual-onboarding foundation is implemented in this milestone**; the production forest chapter, Forgotten Guardian and settlement remain planned. Minokawa remains the first major regional boss. Current Babylon.js runtime and version-1 saves are preserved; Unity/C# is a future adapter/port direction.
+
+### Opening asset reuse and movement Foley
+
+Audited existing originals before expanding the library; reused licensed forest vegetation and added a small **official-source CC0 Kenney movement-audio subset** with pinned provenance/hash verification. Walking/landing audio is provisional, not final Foley. No creature or boss replacement is approved. See [audit, integration and outstanding approvals](Docs/OPENING_ASSET_ACQUISITION.md).

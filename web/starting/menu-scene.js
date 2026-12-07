@@ -1,3 +1,4 @@
+import { mountHipLantern } from "./lantern-mount.js";
 import {
   Scene,
   Color3,
@@ -113,22 +114,19 @@ export async function createMenuScene(engine) {
   gold.diffuseColor = new Color3(0.9, 0.65, 0.2);
   const cage = new StandardMaterial("lantern bronze", scene);
   cage.diffuseColor = new Color3(0.24, 0.15, 0.06);
-  const hand = actor;
   const held = new TransformNode("ancient lantern assembly", scene);
-  held.parent = hand;
-  // Rig mount is provisional; if slot unavailable the visible prop remains beside the wanderer.
-  if (hand === actor) held.position.set(-0.45, 0.85, 0.1);
+  mountHipLantern(held, actor);
   const flame = MeshBuilder.CreateSphere(
     "flame",
-    { diameter: 0.25, segments: 8 },
+    { diameter: 0.15, segments: 8 },
     scene,
   );
   flame.parent = held;
   flame.material = gold;
-  for (const y of [-0.2, 0.2]) {
+  for (const y of [-0.14, 0.14]) {
     const cap = MeshBuilder.CreateCylinder(
       "bronze lantern cap",
-      { height: 0.07, diameter: 0.37, tessellation: 6 },
+      { height: 0.04, diameter: 0.22, tessellation: 6 },
       scene,
     );
     cap.parent = held;
@@ -138,14 +136,14 @@ export async function createMenuScene(engine) {
   for (let i = 0; i < 4; i++) {
     const bar = MeshBuilder.CreateCylinder(
       "lantern rib",
-      { height: 0.42, diameter: 0.025, tessellation: 4 },
+      { height: 0.3, diameter: 0.018, tessellation: 4 },
       scene,
     );
     bar.parent = held;
     bar.position.set(
-      Math.sin((i * Math.PI) / 2) * 0.16,
+      Math.sin((i * Math.PI) / 2) * 0.1,
       0,
-      Math.cos((i * Math.PI) / 2) * 0.16,
+      Math.cos((i * Math.PI) / 2) * 0.1,
     );
     bar.material = cage;
   }

@@ -519,3 +519,190 @@ body[data-screen="game"] aside {
     gap: 8px;
   }
 }
+/* Journey loading uses the live menu forest, not a fabricated image or timer. */
+#journey-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background:
+    linear-gradient(90deg, #07100ff2 0%, #0c171bac 45%, #06101133),
+    linear-gradient(0deg, #030909f5, transparent 60%);
+  padding: 6vh 7vw;
+  color: #ddcba7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#journey-loading[hidden],
+#awakening-darkness[hidden],
+#resume-opening[hidden],
+#pause-opening[hidden],
+#loading-failure[hidden] {
+  display: none !important;
+}
+.loading-brand {
+  text-align: center;
+  font:
+    26px/1.2 Georgia,
+    serif;
+  letter-spacing: 7px;
+}
+.loading-brand span {
+  font-size: 42px;
+  letter-spacing: 15px;
+  padding-left: 12px;
+}
+.loading-location {
+  position: absolute;
+  left: 8vw;
+  top: 34%;
+  max-width: 420px;
+}
+.loading-location small {
+  letter-spacing: 4px;
+  color: #cdb580;
+}
+.loading-location h2 {
+  font-size: clamp(28px, 4vw, 54px);
+  margin: 15px 0;
+}
+.loading-location p {
+  line-height: 2;
+  color: #a9b5ac;
+}
+.loading-progress {
+  position: absolute;
+  bottom: 13vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 70vw);
+  text-align: center;
+}
+.loading-progress > span {
+  display: block;
+  font-size: 24px;
+  color: #ddb76c;
+  margin-bottom: 15px;
+}
+.loading-progress label {
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+.loading-progress progress {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: none;
+  background: #ffffff15;
+  accent-color: #d7b573;
+}
+.loading-progress progress::-webkit-progress-bar {
+  background: #ffffff15;
+}
+.loading-progress progress::-webkit-progress-value {
+  background: #d7b573;
+}
+.loading-progress p {
+  font-size: 10px;
+}
+.loading-progress button {
+  margin: 5px;
+}
+#loading-error {
+  color: #efb6a1;
+}
+#loading-tip {
+  position: absolute;
+  left: 7vw;
+  bottom: 4vh;
+  max-width: 55vw;
+  color: #acb7ab;
+  font-size: 11px;
+}
+.loading-version {
+  position: absolute;
+  right: 7vw;
+  bottom: 5vh;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+#awakening-darkness {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  pointer-events: none;
+}
+#opening-ui {
+  z-index: 24;
+}
+#pause-opening {
+  position: absolute;
+  right: 220px;
+  bottom: 28px;
+}
+#resume-opening {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translateX(-50%);
+  border-color: #b69a61;
+  background: #101a1bea;
+  pointer-events: auto;
+}
+#pause-opening {
+  pointer-events: auto;
+}
+body[data-screen="opening-paused"] #opening-ui {
+  background: #030b0c66;
+}
+body[data-tutorial-stage="0"] footer #actions,
+body[data-tutorial-stage="1"] footer #actions {
+  display: none;
+}
+body[data-tutorial-stage="0"] aside,
+body[data-tutorial-stage="1"] aside {
+  display: none;
+}
+#tutorial-goals .current {
+  color: #e9d5a6;
+  border-left: 2px solid #bc9a5e;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #c59c4820, transparent);
+}
+#tutorial-context {
+  color: #d4b578;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+@media (max-width: 750px) {
+  .loading-location {
+    top: 28%;
+  }
+  .loading-location p {
+    font-size: 10px;
+  }
+  .loading-progress {
+    bottom: 19vh;
+  }
+  #loading-tip {
+    bottom: 6vh;
+    max-width: 80vw;
+  }
+  .loading-version {
+    bottom: 3vh;
+    left: 7vw;
+  }
+  .loading-brand {
+    font-size: 20px;
+  }
+  .loading-brand span {
+    font-size: 30px;
+  }
+  #pause-opening {
+    right: auto;
+    left: 20px;
+    bottom: 24px;
+  }
+}

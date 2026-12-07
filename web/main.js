@@ -1,4 +1,13 @@
 import "./style.css";
+import walkingUrl from "../Assets/_Project/Audio/Kenney/StarterKitFPS/walking.ogg?url";
+import landUrl from "../Assets/_Project/Audio/Kenney/StarterKitFPS/land.ogg?url";
+import { MovementFoley } from "./starting/movement-foley.js";
+import { tutorialCue } from "./starting/tutorial-cues.js";
+import { LoadingSession } from "./starting/loading.js";
+import {
+  mountHipLantern,
+  lanternWorldPosition,
+} from "./starting/lantern-mount.js";
 import { createTrainingJudgement } from "./judgement/babylon-adapter.js";
 import { trainingChoreographies } from "./judgement/choreography.js";
 import { enrichForgottenPath } from "./starting/environment.js";
@@ -239,57 +248,44 @@ function record(event) {
 }
 let tutorialMarkup = "";
 function updateTutorial() {
-  const signature = JSON.stringify([
-    tutorial.snapshot(),
-    activeSettings.bindings,
-  ]);
+  const cue = tutorialCue(tutorial, {
+    bindings: activeSettings.bindings,
+    nearShrine: Vector3.Distance(player.root.position, shrinePosition) < 2,
+    lanternOn,
+  });
+  const signature = JSON.stringify([tutorial.snapshot(), cue]);
   if (signature === tutorialMarkup) return;
   tutorialMarkup = signature;
+  document.body.dataset.tutorialStage = tutorial.stage;
   const stage = stages[tutorial.stage];
   $("tutorial-title").textContent = stage.title;
   $("tutorial-text").textContent = stage.text;
   const root = $("tutorial-goals");
   root.replaceChildren();
-  for (const goal of stage.goals) {
+  if (cue.goal) {
     const line = document.createElement("div");
-    line.className = tutorial.completed.has(goal) ? "done" : "";
-    const hints = {
-      move:
-        "Move · " +
-        binding("forward").toUpperCase() +
-        binding("left").toUpperCase() +
-        binding("back").toUpperCase() +
-        binding("right").toUpperCase(),
-      camera: "Orbit · RMB drag",
-      sprint: "Sprint · " + binding("sprint").toUpperCase(),
-      jump: "Jump · " + binding("jump").toUpperCase(),
-      dodge:
-        "Dodge · " +
-        (binding("dodge") === " " ? "SPACE" : binding("dodge").toUpperCase()),
-      interact: "Examine shrine · " + binding("interact").toUpperCase(),
-      lantern: "Use lantern · " + binding("lantern").toUpperCase(),
-      essence:
-        "Collect revealed essence · " + binding("interact").toUpperCase(),
-      lock: "Lock-on · " + binding("lock").toUpperCase(),
-      light: "Light strike · LMB",
-      heavy: "Heavy strike · " + binding("heavy").toUpperCase(),
-      combo: "Chain two light strikes",
-      combatDodge: "Dodge an attack",
-      parry: "Successful parry",
-      riposte: "Successful Riposte impact",
-      perfect: "Perfect Deflection · within 80ms",
-      bossPoise: "Break guardian poise",
-      bossDisrupt: "Disrupt with a parry",
-      judgment: "Perform Lantern’s Judgement",
-    };
-    line.textContent =
-      (tutorial.completed.has(goal) ? "✓ " : "· ") + (hints[goal] || goal);
+    line.className = "current";
+    line.textContent = cue.label;
     root.append(line);
+    if (cue.context) {
+      const context = document.createElement("p");
+      context.id = "tutorial-context";
+      context.textContent = cue.context;
+      root.append(context);
+    }
+    const progress = document.createElement("small");
+    progress.textContent = `${cue.completed} / ${cue.total} lessons discovered`;
+    root.append(progress);
   }
 }
 
 let freezeUntil = 0,
   audio;
+const movementFoley = new MovementFoley(
+  () => audio,
+  () => activeSettings,
+  { walking: walkingUrl, land: landUrl },
+);
 function sound(frequency = 520) {
   try {
     if (!audio) return;
@@ -607,6 +603,7 @@ function action(name) {
   }
 }
 function reset() {
+  movementFoley.reset();
   judgement?.cancel("encounter-reset");
   encounterSerial++;
   postureBrokenUntil = disruptedUntil = 0;
@@ -639,6 +636,8 @@ function reset() {
   notice("Read the wind-up. Trust your light.", 3);
 }
 function update(dt) {
+  const movementStartX = player.root.position.x,
+    movementStartZ = player.root.position.z;
   time += dt;
   stamina = Math.min(100, stamina + dt * 17);
   verticalVelocity -= dt * 15;
@@ -648,9 +647,7 @@ function update(dt) {
   );
   if (player.root.position.y === 0) verticalVelocity = 0;
   essence.isVisible = tutorial.stage === 1 && lanternOn && !essenceCollected;
-  carriedLantern.position
-    .copyFrom(player.root.position)
-    .addInPlace(new Vector3(0.48, 0.85, -0.15));
+
   carriedFlame.isVisible = lanternOn;
   foe.root.setEnabled(tutorial.stage >= 2);
   updateTutorial();
@@ -788,9 +785,7 @@ function update(dt) {
   }
   if (enemyHp <= 0 && hp > 0 && !execution && time > busyUntil)
     animate(player, "Idle", true);
-  lantern.position
-    .copyFrom(player.root.position)
-    .addInPlace(new Vector3(0.48, 0.85, -0.15));
+  lantern.position.copyFrom(lanternWorldPosition(carriedLantern));
   if (!execution)
     lantern.intensity = lanternOn ? 1.8 + Math.sin(time * 7) * 0.12 : 0;
   ring.position.copyFrom(player.root.position);
@@ -808,6 +803,15 @@ function update(dt) {
     camera.target
       .copyFrom(player.root.position)
       .addInPlace(new Vector3(0, 1.1, 0));
+  movementFoley.update({
+    distance: Math.hypot(
+      player.root.position.x - movementStartX,
+      player.root.position.z - movementStartZ,
+    ),
+    dt,
+    grounded: player.root.position.y <= 0.01,
+    enabled: hp > 0 && !execution && time >= dodgeUntil && !paused,
+  });
   $("stamina").style.width = stamina + "%";
   $("enemy-hud").hidden = tutorial.stage < 2;
   $("health").style.width = hp + "%";
@@ -866,6 +870,7 @@ window.addEventListener("blur", () => {
 $("help").onclick = () => {
   paused = true;
   keys.clear();
+  movementFoley.stop();
   $("instructions").showModal();
 };
 $("close-help").onclick = () => {
@@ -913,113 +918,179 @@ canvas.addEventListener("pointermove", (event) => {
 window.addEventListener("resize", () => engine.resize());
 async function boot() {
   try {
-    [player, foe] = await Promise.all([
-      loadActor(heroUrl, "wanderer", 1.9, new Vector3(0, 0, -4)),
-      loadActor(enemyUrl, "sentinel", 2, new Vector3(0, 0, 3)),
-    ]);
-    started = true;
-    reset();
-    await enrichForgottenPath(scene);
-    judgement = createTrainingJudgement({
-      scene,
-      camera,
-      canvas,
-      player,
-      boss: foe,
-      light: lantern,
-      ambient,
-      ignoreMeshes: [
-        floor,
-        ring,
-        impactOrb,
-        ...carriedLantern.getChildMeshes(),
-      ],
-      settings: () => activeSettings,
-      getState: () => ({
-        now: time,
-        facingDot: facingDot(),
-        player: {
-          alive: hp > 0,
-          validState:
-            !paused &&
-            !execution &&
-            !attack &&
-            time >= busyUntil &&
-            time >= recoveryUntil &&
-            time >= dodgeUntil,
-          grounded: player.root.position.y < 0.02 && verticalVelocity === 0,
-          energy: power,
-          characterId: "wanderer",
-          weapon: currentWeapon,
+    let worldReady = false;
+    async function prepareWorld(notify) {
+      if (worldReady) {
+        notify({
+          completed: 1,
+          total: 1,
+          label: "The Forgotten Path is ready.",
+        });
+        return;
+      }
+      const collections = [
+        "meshes",
+        "transformNodes",
+        "animationGroups",
+        "skeletons",
+        "materials",
+        "textures",
+      ];
+      const before = Object.fromEntries(
+        collections.map((key) => [key, new Set(scene[key])]),
+      );
+      const loader = new LoadingSession(
+        [
+          {
+            id: "wanderer",
+            label: "Preparing the wanderer",
+            load: async () => {
+              player = await loadActor(
+                heroUrl,
+                "wanderer",
+                1.9,
+                new Vector3(0, 0, -4),
+              );
+            },
+          },
+          {
+            id: "sentinel",
+            label: "Preparing encounter animations",
+            load: async () => {
+              foe = await loadActor(
+                enemyUrl,
+                "sentinel",
+                2,
+                new Vector3(0, 0, 3),
+              );
+            },
+          },
+          {
+            id: "forest",
+            label: "Building the Forgotten Path",
+            load: () => enrichForgottenPath(scene),
+          },
+        ],
+        notify,
+      );
+      if (!(await loader.run())) {
+        for (const mesh of scene.meshes)
+          if (!before.meshes.has(mesh)) shadows.removeShadowCaster(mesh);
+        for (const key of collections)
+          for (const item of [...scene[key]])
+            if (!before[key].has(item)) item.dispose();
+        player = foe = null;
+        throw Error(loader.error || "Unable to prepare the Forgotten Path.");
+      }
+      void movementFoley.prepare();
+      mountHipLantern(carriedLantern, player.root);
+      started = true;
+      reset();
+      judgement = createTrainingJudgement({
+        scene,
+        camera,
+        canvas,
+        player,
+        boss: foe,
+        light: lantern,
+        ambient,
+        ignoreMeshes: [
+          floor,
+          ring,
+          impactOrb,
+          ...carriedLantern.getChildMeshes(),
+        ],
+        settings: () => activeSettings,
+        getState: () => ({
+          now: time,
+          facingDot: facingDot(),
+          player: {
+            alive: hp > 0,
+            validState:
+              !paused &&
+              !execution &&
+              !attack &&
+              time >= busyUntil &&
+              time >= recoveryUntil &&
+              time >= dodgeUntil,
+            grounded: player.root.position.y < 0.02 && verticalVelocity === 0,
+            energy: power,
+            characterId: "wanderer",
+            weapon: currentWeapon,
+          },
+          target: {
+            alive: enemyHp > 0,
+            boss,
+            bossId: "guardian-training",
+            instanceId: "guardian-training:" + encounterSerial,
+            anatomy: "humanoid-proxy",
+            grounded: foe.root.position.y < 0.02,
+            staggered: enemyPhase === "stagger",
+            postureBroken: time < postureBrokenUntil,
+            disrupted: time < disruptedUntil,
+            vulnerableUntil,
+            transitioning: false,
+            reserved: false,
+            healthFraction: enemyHp / 100,
+          },
+        }),
+        hooks: {
+          sound,
+          pause: () => experience?.pause(),
+          canAttachCamera: () => experience?.mode === "game",
+          spend(amount) {
+            if (power < amount) return false;
+            power -= amount;
+            return true;
+          },
+          refund(amount) {
+            power = Math.min(100, power + amount);
+          },
+          begin(run) {
+            counter.clear();
+            attack = null;
+            keys.clear();
+            execution = { id: run.id };
+            enemyPhase = "execution";
+          },
+          // Atomic local mutation only. No events or persistence calls inside this commit.
+          commit() {
+            enemyHp = 0;
+            enemyPhase = "dead";
+            completedBoss = true;
+            counter.clear();
+          },
+          impact() {
+            impactFeedback(95);
+            record("judgment");
+          },
+          finished(result) {
+            execution = null;
+            player.active = null;
+            foe.active = null;
+            animate(player, "Idle", true);
+            if (result.committed) {
+              animate(foe, "Death_A_Pose");
+              experience?.save();
+            } else {
+              enemyPhase = "stagger";
+              enemyUntil = time + 0.7;
+              notice("Judgement interrupted. Lantern power restored.");
+            }
+          },
         },
-        target: {
-          alive: enemyHp > 0,
-          boss,
-          bossId: "guardian-training",
-          instanceId: "guardian-training:" + encounterSerial,
-          anatomy: "humanoid-proxy",
-          grounded: foe.root.position.y < 0.02,
-          staggered: enemyPhase === "stagger",
-          postureBroken: time < postureBrokenUntil,
-          disrupted: time < disruptedUntil,
-          vulnerableUntil,
-          transitioning: false,
-          reserved: false,
-          healthFraction: enemyHp / 100,
-        },
-      }),
-      hooks: {
-        sound,
-        pause: () => experience?.pause(),
-        canAttachCamera: () => experience?.mode === "game",
-        spend(amount) {
-          if (power < amount) return false;
-          power -= amount;
-          return true;
-        },
-        refund(amount) {
-          power = Math.min(100, power + amount);
-        },
-        begin(run) {
-          counter.clear();
-          attack = null;
-          keys.clear();
-          execution = { id: run.id };
-          enemyPhase = "execution";
-        },
-        // Atomic local mutation only. No events or persistence calls inside this commit.
-        commit() {
-          enemyHp = 0;
-          enemyPhase = "dead";
-          completedBoss = true;
-          counter.clear();
-        },
-        impact() {
-          impactFeedback(95);
-          record("judgment");
-        },
-        finished(result) {
-          execution = null;
-          player.active = null;
-          foe.active = null;
-          animate(player, "Idle", true);
-          if (result.committed) {
-            animate(foe, "Death_A_Pose");
-            experience?.save();
-          } else {
-            enemyPhase = "stagger";
-            enemyUntil = time + 0.7;
-            notice("Judgement interrupted. Lantern power restored.");
-          }
-        },
-      },
-    });
+      });
+
+      worldReady = true;
+    }
 
     experience = await createStartingExperience({
       engine,
       canvas,
       api: {
+        prepareWorld,
         clearInput() {
+          movementFoley.reset();
           keys.clear();
         },
         onScreen(value) {
@@ -1038,6 +1109,13 @@ async function boot() {
         },
         applySettings(settings) {
           activeSettings = settings;
+          const keysLabel = document.querySelectorAll("footer .key");
+          if (keysLabel[0])
+            keysLabel[0].textContent = ["forward", "left", "back", "right"]
+              .map((key) => settings.bindings[key].toUpperCase())
+              .join(" ");
+          if (keysLabel[2])
+            keysLabel[2].textContent = settings.bindings.sprint.toUpperCase();
           for (const button of document.querySelectorAll("[data-action]")) {
             const key = settings.bindings[button.dataset.action];
             const label = button.querySelector("kbd");
@@ -1105,30 +1183,51 @@ async function boot() {
           updateTutorial();
         },
         beginOpening() {
-          camera.alpha = -2;
-          camera.beta = 0.95;
-          camera.radius = 12;
+          $("notice").textContent = "";
+          noticeUntil = 0;
+          animate(player, "Lie_Idle", true);
+          foe.root.setEnabled(false);
+          camera.lowerRadiusLimit = 1.2;
+          camera.inertialAlphaOffset =
+            camera.inertialBetaOffset =
+            camera.inertialRadiusOffset =
+              0;
         },
-        openingTick(elapsed) {
+        openingCue(cue) {
+          if (cue === "rise") animate(player, "Lie_StandUp", false, 0.8);
+        },
+        openingTick(frame) {
+          const p = frame.cameraBlend;
           camera.target
             .copyFrom(player.root.position)
-            .addInPlace(new Vector3(0.25, 1.1, 0));
-          camera.alpha = -2 + elapsed * 0.09;
-          camera.radius = elapsed < 4 ? 12 - elapsed * 1.5 : 6;
-          lantern.position
-            .copyFrom(player.root.position)
-            .addInPlace(new Vector3(0.48, 0.85, -0.15));
-          carriedLantern.position.copyFrom(lantern.position);
-          lantern.intensity = Math.min(4, elapsed * 1.3);
+            .addInPlace(new Vector3(0, 0.5 + p * 0.6, 0));
+          camera.alpha = -2.1 + (-Math.PI / 2 + 2.1) * p;
+          camera.beta = 1.35 + (1.12 - 1.35) * p;
+          camera.radius = frame.reducedMotion ? 8 : 3.2 + 4.8 * p;
+          lantern.position.copyFrom(lanternWorldPosition(carriedLantern));
+          lantern.intensity = frame.light;
         },
         endOpening() {
+          $("notice").textContent = "";
+          noticeUntil = 0;
+          animate(player, "Idle", true);
+          camera.lowerRadiusLimit = 4;
           camera.alpha = -Math.PI / 2;
           camera.beta = 1.12;
           camera.radius = 8;
+          camera.target
+            .copyFrom(player.root.position)
+            .addInPlace(new Vector3(0, 1.1, 0));
+          camera.inertialAlphaOffset =
+            camera.inertialBetaOffset =
+            camera.inertialRadiusOffset =
+              0;
+          lantern.position.copyFrom(lanternWorldPosition(carriedLantern));
+          lantern.intensity = 1.8;
           paused = false;
         },
-        renderOpening() {
-          scene.animationsEnabled = true;
+        renderOpening(isPaused = false) {
+          scene.animationsEnabled = !isPaused;
           scene.render();
         },
       },
@@ -1140,9 +1239,10 @@ async function boot() {
       const now = performance.now(),
         interval = experience.settings.fps ? 1000 / experience.settings.fps : 0;
       if (now - lastFrame < interval - 1) return;
-      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      const elapsed = (now - lastFrame) / 1000;
+      const dt = Math.min(elapsed, 0.05);
       lastFrame = now;
-      if (experience.render(dt)) return;
+      if (experience.render(elapsed)) return;
       scene.animationsEnabled = !paused && performance.now() >= freezeUntil;
       if (scene.animationsEnabled) update(dt);
       scene.render();
@@ -1150,6 +1250,7 @@ async function boot() {
     window.addEventListener(
       "pagehide",
       () => {
+        movementFoley.dispose();
         judgement?.dispose();
         experience.dispose();
         audio?.close();
@@ -1161,7 +1262,9 @@ async function boot() {
   } catch (error) {
     console.error(error);
     $("load-message").textContent =
-      "Unable to load the 3D scene. Please reload or check WebGL support.";
+      "Unable to load the title scene. Retry, or check your connection and WebGL support.";
+    $("retry-launch").hidden = false;
+    $("retry-launch").onclick = () => window.location.reload();
   }
 }
 boot();
