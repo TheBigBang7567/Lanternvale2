@@ -1,4 +1,10 @@
-export const SAVE_VERSION = 1;
+import { bounds,locations } from '../region/layout.js';
+import { validRegionState,RegionProgression } from '../region/progression.js';
+export const SAVE_VERSION = 2;
+export function migrateSave(data){
+ if(data.version!==1)return data;
+ return {...structuredClone(data),version:2,world:{...structuredClone(data.world),region:new RegionProgression().snapshot()}};
+}
 export const SLOT_COUNT = 3;
 const prefix = "lantern-vale.save.";
 const object = (value) =>
@@ -33,14 +39,14 @@ export function newProfile(now = new Date().toISOString()) {
 export function validSave(value) {
   return (
     object(value) &&
-    value.version === SAVE_VERSION &&
+    [1,SAVE_VERSION].includes(value.version) &&
     typeof value.profileId === "string" &&
     value.profileId.length <= 100 &&
     typeof value.createdAt === "string" &&
     Number.isFinite(Date.parse(value.createdAt)) &&
     typeof value.savedAt === "string" &&
     Number.isFinite(Date.parse(value.savedAt)) &&
-    value.location === "The Forgotten Path" &&
+    (value.location === "The Forgotten Path" || (value.version===2&&locations.some(l=>l.name===value.location))) &&
     finite(value.playtime, 0, 1e10) &&
     finite(value.level, 1, 999) &&
     object(value.player) &&
@@ -49,7 +55,8 @@ export function validSave(value) {
     finite(value.player.stamina, 0, 100) &&
     Array.isArray(value.player.position) &&
     value.player.position.length === 3 &&
-    value.player.position.every((n) => finite(n, -30, 30)) &&
+    (value.version===1?value.player.position.every((n)=>finite(n,-30,30)):
+      finite(value.player.position[0],bounds.minX,bounds.maxX)&&finite(value.player.position[1],-10,40)&&finite(value.player.position[2],bounds.minZ,bounds.maxZ)) &&
     ["daggers", "greatsword", "spear", "staff", "bow"].includes(
       value.player.weapon,
     ) &&
@@ -66,6 +73,8 @@ export function validSave(value) {
     object(value.skills) &&
     object(value.world) &&
     typeof value.world.essenceCollected === "boolean" &&
+    (value.world.region===undefined||validRegionState(value.world.region)) &&
+    (value.world.regionCreatureDefeated===undefined||typeof value.world.regionCreatureDefeated==='boolean') &&
     Array.isArray(value.bossCompletion) &&
     object(value.quests)
   );
@@ -109,7 +118,7 @@ export class SaveManager {
         try {
           if (!text || text.length > 500000) continue;
           const data = JSON.parse(text);
-          if (validSave(data)) return { slot, state: "valid", data, recovered };
+          if (validSave(data)) return { slot, state: "valid", data:migrateSave(data), recovered };
         } catch {
           /* Try backup without modifying either stored value. */
         }

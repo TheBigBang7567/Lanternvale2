@@ -252,7 +252,7 @@ export async function createStartingExperience({ engine, canvas, api }) {
       ...profile,
       ...api.snapshot(profile),
       playtime,
-      location: "The Forgotten Path",
+
     };
   }
   function save() {
