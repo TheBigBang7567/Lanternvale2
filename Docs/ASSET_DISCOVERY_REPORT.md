@@ -226,3 +226,6 @@ Tools/
 - No spear, longbow, parry, execution or boss clip availability is guaranteed by the suggested searches. Do not assume Humanoid motion can drive a non-humanoid monster.
 - `Docs/FILE_INVENTORY.csv` records every downloaded file with SHA-256; `ASSET_REGISTRY.csv` and the JSON manifest separate acquisition from integration.
 - Components are scaffolds: no movement, inventory, enemy AI, damage receiver, Animator Controller or prefab has been authored. `WeaponData` combat/VFX/audio fields are references only, not automatically wired to damage or effects.
+
+## Subsequent acquisition
+See [2026-12-07 additional downloads](ASSET_DOWNLOAD_UPDATE.md): spear, two wooden bows, arrow and free UAL Standard (46 clips) now acquired with pack-specific CC0 evidence. This supersedes the initial snapshot's undownloaded status **only for these exact files**, not UAL 2 or the entire full library. Unity and customization remain unstarted.
