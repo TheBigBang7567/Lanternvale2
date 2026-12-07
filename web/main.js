@@ -1,4 +1,6 @@
 import "./style.css";
+import { createTrainingJudgement } from "./judgement/babylon-adapter.js";
+import { trainingChoreographies } from "./judgement/choreography.js";
 import { enrichForgottenPath } from "./starting/environment.js";
 import { createStartingExperience } from "./starting/experience.js";
 import { Tutorial, stages } from "./starting/tutorial.js";
@@ -24,12 +26,7 @@ import {
 import "@babylonjs/loaders/glTF";
 import heroUrl from "../Assets/_Project/Art/Characters/KayKit/Adventurers/Rogue_Hooded.glb?url";
 import enemyUrl from "../Assets/_Project/Art/Enemies/KayKit/Skeletons/Skeleton_Warrior.glb?url";
-import {
-  CounterWindow,
-  profiles,
-  canParry,
-  judgmentEligible,
-} from "./combat.js";
+import { CounterWindow, profiles, canParry } from "./combat.js";
 const $ = (id) => document.getElementById(id);
 const canvas = $("game");
 const engine = new Engine(canvas, true, { stencil: true });
@@ -200,8 +197,12 @@ let player,
   currentWeapon = "daggers",
   enemyFlash = 0,
   deadShown = false;
+let encounterSerial = 0,
+  postureBrokenUntil = 0,
+  disruptedUntil = 0;
 const counter = new CounterWindow(),
   keys = new Set();
+let judgement;
 let experience,
   tutorial = new Tutorial(),
   stamina = 100,
@@ -279,7 +280,7 @@ function updateTutorial() {
       perfect: "Perfect Deflection · within 80ms",
       bossPoise: "Break guardian poise",
       bossDisrupt: "Disrupt with a parry",
-      judgment: "Perform Lantern’s Judgment",
+      judgment: "Perform Lantern’s Judgement",
     };
     line.textContent =
       (tutorial.completed.has(goal) ? "✓ " : "· ") + (hints[goal] || goal);
@@ -448,6 +449,7 @@ function hitFoe(damage) {
     poise = Math.max(0, poise - (attack?.heavy ? 45 : 12));
     if (poise === 0) {
       record("bossPoise");
+      postureBrokenUntil = time + 10;
       enemyUntil = time + 2.5;
       vulnerableUntil = time + 3;
       poise = 100;
@@ -470,14 +472,10 @@ function hitFoe(damage) {
   }
 }
 function availableJudgment() {
-  return judgmentEligible({
-    boss,
-    health: enemyHp,
-    vulnerableUntil,
-    now: time,
-    distance: distance(),
-    power,
-  });
+  return (
+    judgement?.availability(trainingChoreographies[currentWeapon]).allowed ??
+    false
+  );
 }
 function action(name) {
   try {
@@ -504,6 +502,7 @@ function action(name) {
         enemyUntil = time + 1.5;
         vulnerableUntil = time + 3;
         record("bossDisrupt");
+        disruptedUntil = time + 10;
         notice("Shrine-channel disruption");
       }
     } else notice("Approach the broken shrine beside the path.");
@@ -529,23 +528,11 @@ function action(name) {
   }
   if (enemyHp <= 0) return;
   if (name === "judgment") {
-    if (!availableJudgment()) {
-      notice("Judgment needs a vulnerable practice proxy below 25% health.");
-      return;
-    }
-    power -= 50;
-    counter.clear();
-    attack = null;
-    execution = {
-      start: time,
-      hit: false,
-      alpha: camera.alpha,
-      beta: camera.beta,
-      radius: camera.radius,
-    };
-    enemyPhase = "execution";
-    notice("LANTERN’S JUDGMENT", 3);
-    animate(player, "Spellcast_Raise");
+    const profile = trainingChoreographies[currentWeapon];
+    if (!judgement?.request(profile))
+      notice(
+        judgement?.availability(profile).reason || "Judgement is unavailable.",
+      );
     return;
   }
   if (time < busyUntil || time < recoveryUntil) return;
@@ -620,6 +607,9 @@ function action(name) {
   }
 }
 function reset() {
+  judgement?.cancel("encounter-reset");
+  encounterSerial++;
+  postureBrokenUntil = disruptedUntil = 0;
   stamina = 100;
   verticalVelocity = 0;
   locked = false;
@@ -638,11 +628,6 @@ function reset() {
       0;
   counter.clear();
   attack = null;
-  if (execution) {
-    camera.alpha = execution.alpha;
-    camera.beta = execution.beta;
-    camera.radius = execution.radius;
-  }
   execution = null;
   deadShown = false;
   player.root.position.set(0, 0, -4);
@@ -672,27 +657,9 @@ function update(dt) {
   experience?.gameplayTick(dt);
   const distanceNow = distance();
   if (time > noticeUntil) $("notice").textContent = "";
+  judgement?.tick(time, dt, trainingChoreographies[currentWeapon]);
   if (execution) {
-    const elapsed = time - execution.start;
-    camera.alpha += dt * 0.5;
-    camera.radius = 5;
-    camera.beta = 1.1;
-    lantern.intensity = 8 + Math.sin(elapsed * 12) * 2;
-    if (elapsed > 1.5 && !execution.hit) {
-      execution.hit = true;
-      hitFoe(100);
-      completedBoss = true;
-      record("judgment");
-      pulseUntil = time + 0.65;
-      notice("LANTERN’S JUDGMENT", 2);
-    }
-    if (elapsed > 3) {
-      camera.alpha = execution.alpha;
-      camera.beta = execution.beta;
-      camera.radius = execution.radius;
-      execution = null;
-      animate(player, "Idle", true);
-    }
+    // Choreography advances from cloned AnimationEvents, not elapsed-time damage.
   } else if (hp > 0) {
     if (time >= busyUntil && time >= recoveryUntil) {
       const dir = new Vector3();
@@ -771,7 +738,10 @@ function update(dt) {
           counter.open(foe, time, 1.1);
           record("parry");
           if (time - parryStarted <= 0.08) record("perfect");
-          if (wasBoss) record("bossDisrupt");
+          if (wasBoss) {
+            record("bossDisrupt");
+            disruptedUntil = time + 10;
+          }
           enemyPhase = "stagger";
           enemyUntil = time + 1.5;
           vulnerableUntil = time + 3;
@@ -804,7 +774,7 @@ function update(dt) {
     } else if (enemyPhase === "recover" && time >= enemyUntil)
       enemyPhase = "approach";
   }
-  if (locked && enemyHp > 0) {
+  if (!execution && locked && enemyHp > 0) {
     face(player, foe.root.position);
     if (activeSettings.lockFollow) {
       camera.alpha +=
@@ -828,16 +798,16 @@ function update(dt) {
   ring.isVisible = time < parryUntil || counter.available(foe, time);
   ring.scaling.setAll(counter.available(foe, time) ? 1.2 : 1);
   impactOrb.isVisible = time < pulseUntil;
-  if (impactOrb.isVisible)
-    impactOrb.scaling.setAll(execution ? 2 + (time - execution.start) : 0.7);
+  if (impactOrb.isVisible) impactOrb.scaling.setAll(0.7);
   const pulse = enemyPhase === "windup" ? 0.5 + Math.sin(time * 24) * 0.3 : 0;
   for (const m of foe.root.getChildMeshes()) {
     if (m.material && m.material.emissiveColor)
       m.material.emissiveColor.set(time < enemyFlash ? 0.5 : pulse, 0, 0);
   }
-  camera.target
-    .copyFrom(player.root.position)
-    .addInPlace(new Vector3(0, 1.1, 0));
+  if (!execution)
+    camera.target
+      .copyFrom(player.root.position)
+      .addInPlace(new Vector3(0, 1.1, 0));
   $("stamina").style.width = stamina + "%";
   $("enemy-hud").hidden = tutorial.stage < 2;
   $("health").style.width = hp + "%";
@@ -855,7 +825,7 @@ function update(dt) {
         : enemyHp === 0
           ? "Encounter complete"
           : boss
-            ? `Training proxy · ${enemyHp <= 50 ? "phase II" : "phase I"} · poise ${Math.ceil(poise)} · break / parry to expose Judgment`
+            ? `Training proxy · ${enemyHp <= 50 ? "phase II" : "phase I"} · poise ${Math.ceil(poise)} · break / parry to expose Judgement`
             : "Read the wind-up. Stay within striking distance.";
 }
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -950,6 +920,101 @@ async function boot() {
     started = true;
     reset();
     await enrichForgottenPath(scene);
+    judgement = createTrainingJudgement({
+      scene,
+      camera,
+      canvas,
+      player,
+      boss: foe,
+      light: lantern,
+      ambient,
+      ignoreMeshes: [
+        floor,
+        ring,
+        impactOrb,
+        ...carriedLantern.getChildMeshes(),
+      ],
+      settings: () => activeSettings,
+      getState: () => ({
+        now: time,
+        facingDot: facingDot(),
+        player: {
+          alive: hp > 0,
+          validState:
+            !paused &&
+            !execution &&
+            !attack &&
+            time >= busyUntil &&
+            time >= recoveryUntil &&
+            time >= dodgeUntil,
+          grounded: player.root.position.y < 0.02 && verticalVelocity === 0,
+          energy: power,
+          characterId: "wanderer",
+          weapon: currentWeapon,
+        },
+        target: {
+          alive: enemyHp > 0,
+          boss,
+          bossId: "guardian-training",
+          instanceId: "guardian-training:" + encounterSerial,
+          anatomy: "humanoid-proxy",
+          grounded: foe.root.position.y < 0.02,
+          staggered: enemyPhase === "stagger",
+          postureBroken: time < postureBrokenUntil,
+          disrupted: time < disruptedUntil,
+          vulnerableUntil,
+          transitioning: false,
+          reserved: false,
+          healthFraction: enemyHp / 100,
+        },
+      }),
+      hooks: {
+        sound,
+        pause: () => experience?.pause(),
+        canAttachCamera: () => experience?.mode === "game",
+        spend(amount) {
+          if (power < amount) return false;
+          power -= amount;
+          return true;
+        },
+        refund(amount) {
+          power = Math.min(100, power + amount);
+        },
+        begin(run) {
+          counter.clear();
+          attack = null;
+          keys.clear();
+          execution = { id: run.id };
+          enemyPhase = "execution";
+        },
+        // Atomic local mutation only. No events or persistence calls inside this commit.
+        commit() {
+          enemyHp = 0;
+          enemyPhase = "dead";
+          completedBoss = true;
+          counter.clear();
+        },
+        impact() {
+          impactFeedback(95);
+          record("judgment");
+        },
+        finished(result) {
+          execution = null;
+          player.active = null;
+          foe.active = null;
+          animate(player, "Idle", true);
+          if (result.committed) {
+            animate(foe, "Death_A_Pose");
+            experience?.save();
+          } else {
+            enemyPhase = "stagger";
+            enemyUntil = time + 0.7;
+            notice("Judgement interrupted. Lantern power restored.");
+          }
+        },
+      },
+    });
+
     experience = await createStartingExperience({
       engine,
       canvas,
@@ -959,7 +1024,10 @@ async function boot() {
         },
         onScreen(value) {
           keys.clear();
-          if (value === "game") camera.attachControl(canvas, true);
+          if (value !== "game" && value !== "paused-menu")
+            judgement?.cancel("screen-transition");
+          if (value === "game" && !execution)
+            camera.attachControl(canvas, true);
           else camera.detachControl();
         },
         setPaused(value) {
@@ -1082,6 +1150,7 @@ async function boot() {
     window.addEventListener(
       "pagehide",
       () => {
+        judgement?.dispose();
         experience.dispose();
         audio?.close();
         scene.dispose();
