@@ -1,4 +1,10 @@
 import "./style.css";
+import './region/region.css';
+import { RegionalEncounter } from './region/creature-encounter.js';
+import minionUrl from '../Assets/_Project/Art/Enemies/KayKit/Skeletons/Skeleton_Minion.glb?url';
+import { RegionWorld } from './region/world-manager.js';
+import { RegionCameraController } from './region/camera-controller.js';
+import { groundHeight,locationAt } from './region/layout.js';
 // Explicit scene registrations required when avoiding Babylon's all-features barrel.
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent.js";
 import "@babylonjs/core/Layers/effectLayerSceneComponent.js";
@@ -55,7 +61,8 @@ engine.setHardwareScalingLevel(
 const scene = new Scene(engine);
 scene.clearColor = new Color4(0.035, 0.07, 0.09, 1);
 scene.fogMode = Scene.FOGMODE_EXP2;
-scene.fogDensity = 0.027;
+scene.fogDensity = 0.012;
+
 scene.fogColor = new Color3(0.06, 0.12, 0.15);
 const camera = new ArcRotateCamera(
   "camera",
@@ -65,6 +72,7 @@ const camera = new ArcRotateCamera(
   new Vector3(0, 1, 0),
   scene,
 );
+camera.maxZ=240;
 camera.lowerRadiusLimit = 4;
 camera.upperRadiusLimit = 13;
 camera.lowerBetaLimit = 0.35;
@@ -89,6 +97,7 @@ moon.diffuse = new Color3(0.56, 0.72, 0.83);
 const shadows = new ShadowGenerator(1024, moon);
 shadows.useBlurExponentialShadowMap = true;
 shadows.blurKernel = 20;
+const shadowCandidates=new Set();let shadowBudgetAt=-10;
 const gameplayGlow = new GlowLayer("lantern bloom", scene, {
   blurKernelSize: 40,
 });
@@ -120,7 +129,7 @@ function box(name, pos, size, mat) {
   m.position.copyFromFloats(...pos);
   m.material = mat;
   m.receiveShadows = true;
-  shadows.addShadowCaster(m);
+  shadows.addShadowCaster(m);shadowCandidates.add(m);
   return m;
 }
 // Deterministic scenery; boundary collision is handled by the arena radius.
@@ -142,7 +151,7 @@ for (let i = 0; i < 40; i++) {
   );
   trunk.position.set(x, h / 2, z);
   trunk.material = woodMat;
-  shadows.addShadowCaster(trunk);
+  shadows.addShadowCaster(trunk);shadowCandidates.add(trunk);
   for (let n = 0; n < 2; n++) {
     const crown = MeshBuilder.CreateCylinder(
       "pine silhouette",
@@ -223,7 +232,7 @@ let encounterSerial = 0,
   lastStaminaSpentAt = -10;
 const counter = new CounterWindow(),
   keys = new Set();
-let judgement;
+let judgement,regionalWorld,cameraObstruction,regionalEncounter,qaIntent=null,pendingRegionalSave=false,lastRegionalSaveAt=-10;
 let experience,
   tutorial = new Tutorial(),
   stamina = 100,
@@ -396,6 +405,7 @@ const lantern = new PointLight("ancient lantern", new Vector3(0, 1, 0), scene);
 lantern.diffuse = new Color3(1, 0.65, 0.25);
 lantern.intensity = 4;
 lantern.range = 9;
+lantern.renderPriority=10;
 function notice(text, duration = 2) {
   $("notice").textContent = text;
   noticeUntil = time + duration;
@@ -424,7 +434,7 @@ async function loadActor(url, name, height, pos) {
   root.scaling.scaleInPlace(height / extent);
   root.position.y = (-bounds.min.y * height) / extent;
   pivot.position.copyFrom(pos);
-  result.meshes.forEach((m) => shadows.addShadowCaster(m));
+  result.meshes.forEach((m) => {shadows.addShadowCaster(m);shadowCandidates.add(m);});
   result.animationGroups.forEach((g) => g.stop());
   return { root: pivot, groups: result.animationGroups, active: null };
 }
@@ -448,7 +458,7 @@ function facingDot() {
 function readyForCommittedAction() {
   return canCommitAction({
     alive: hp > 0,
-    grounded: player.root.position.y <= 0.01 && verticalVelocity === 0,
+    grounded: regionalWorld?.controller.grounded ?? false,
     attacking: !!attack,
     now: time,
     busyUntil,
@@ -510,6 +520,7 @@ function hitFoe(damage) {
     enemyUntil = Math.max(enemyUntil, time + 0.45);
   }
 }
+function activeOpponent(){return regionalEncounter?.near(player.root.position)?regionalEncounter.actor:foe;}
 function availableJudgment() {
   return (
     judgement?.availability(trainingChoreographies[currentWeapon]).allowed ??
@@ -525,6 +536,10 @@ function action(name) {
   if (!started || paused || experience?.mode !== "game" || hp <= 0 || execution)
     return;
   if (name === "interact") {
+    if(readyForCommittedAction()){
+      const result=regionalWorld?.interact();
+      if(result){power=Math.min(100,power+(result.power||0));if(result.type==='checkpoint'){hp=100;stamina=100;}pendingRegionalSave=true;const saved=experience?.save();if(saved)pendingRegionalSave=false;notice(result.message+(saved?' Saved locally.':' Save pending; check storage status.'),4);return;}
+    }
     if (Vector3.Distance(player.root.position, shrinePosition) < 2) {
       const earlierStage = tutorial.stage;
       record("interact");
@@ -554,18 +569,18 @@ function action(name) {
     return;
   }
   if (name === "jump" && readyForCommittedAction()) {
+    regionalWorld.controller.jump();
     verticalVelocity = 5.3;
     record("jump");
     animate(player, "Jump_Start");
     return;
   }
-  if (name === "lock" && tutorial.stage >= 2 && enemyHp > 0) {
+  if (name === "lock" && (regionalEncounter?.near(player.root.position)||(tutorial.stage >= 2 && enemyHp > 0))) {
     locked = !locked;
     if (locked) record("lock");
     notice(locked ? "Locked on · sentinel" : "Lock released");
     return;
   }
-  if (enemyHp <= 0) return;
   if (name === "judgment") {
     const profile = trainingChoreographies[currentWeapon];
     if (!judgement?.request(profile))
@@ -624,7 +639,7 @@ function action(name) {
     animate(player, "2H_Melee_Attack");
   }
   if (name === "riposte") {
-    if (!counter.consume(foe, time)) {
+    if (!counter.consume(activeOpponent(), time)) {
       notice("Parry first to open a counter.");
       return;
     }
@@ -663,6 +678,7 @@ function reset() {
   deadShown = false;
   player.root.position.set(0, 0, -4);
   foe.root.position.set(0, 0, 3);
+  regionalWorld?.controller.restore(player.root.position);
   face(player, foe.root.position);
   face(foe, player.root.position);
   animate(player, "Idle", true);
@@ -686,18 +702,20 @@ function update(dt) {
         pressed("right")),
     committed: !!attack || time < recoveryUntil || time < parryUntil,
   });
-  verticalVelocity -= dt * 15;
-  player.root.position.y = Math.max(
-    0,
-    player.root.position.y + verticalVelocity * dt,
-  );
-  if (player.root.position.y === 0) verticalVelocity = 0;
+  if(!execution)regionalWorld?.controller.move(player.root.position,0,0,dt);
+  verticalVelocity=regionalWorld?.controller.velocity||0;
   essence.isVisible = tutorial.stage === 1 && lanternOn && !essenceCollected;
 
   carriedFlame.isVisible = lanternOn;
   foe.root.setEnabled(tutorial.stage >= 2);
   updateTutorial();
   experience?.gameplayTick(dt);
+  if(hp>0&&!execution)regionalEncounter?.tick(dt,player.root.position,lanternOn);
+  if(regionalEncounter?.near(player.root.position))document.getElementById('region-creature').textContent=`Reed Scavenger · ${regionalEncounter.hp}/65 · ${regionalEncounter.state} · provisional skeleton art`;
+  else if(document.getElementById('region-creature'))document.getElementById('region-creature').textContent='';
+  const found=regionalWorld?.tick(dt,player.root.position,lanternOn,binding('interact').toUpperCase());
+  if(found){notice(found.name+' discovered',3);pendingRegionalSave=true;}
+  cameraObstruction?.suspend(!!execution);
   const distanceNow = distance();
   if (time > noticeUntil) $("notice").textContent = "";
   judgement?.tick(time, dt, trainingChoreographies[currentWeapon]);
@@ -714,6 +732,7 @@ function update(dt) {
       if (pressed("back")) dir.subtractInPlace(forward);
       if (pressed("right")) dir.addInPlace(right);
       if (pressed("left")) dir.subtractInPlace(right);
+      if(qaIntent)dir.set(qaIntent.x,0,qaIntent.z);
       if (dir.lengthSquared()) {
         dir.normalize();
         record("move");
@@ -721,11 +740,10 @@ function update(dt) {
           spendStamina(Math.min(stamina, dt * 27));
           record("sprint");
         }
-        player.root.position.addInPlace(
-          dir.scale(dt * (pressed("sprint") && stamina > 5 ? 5.3 : 3.2)),
-        );
+        const travel=dt*(pressed('sprint')&&stamina>5?5.3:3.2);
+        regionalWorld.controller.move(player.root.position,dir.x*travel,dir.z*travel,0);
         player.root.rotation.y = Math.atan2(dir.x, dir.z);
-        if (player.root.position.y > 0.01) animate(player, "Jump_Idle", true);
+        if (!regionalWorld.controller.grounded) animate(player, "Jump_Idle", true);
         else
           animate(
             player,
@@ -736,15 +754,9 @@ function update(dt) {
       } else if (!attack)
         animate(
           player,
-          player.root.position.y > 0.01 ? "Jump_Idle" : "Idle",
+          !regionalWorld.controller.grounded ? "Jump_Idle" : "Idle",
           true,
         );
-    }
-    const pos = player.root.position;
-    const radial = Math.hypot(pos.x, pos.z);
-    if (radial > 10) {
-      pos.x *= 10 / radial;
-      pos.z *= 10 / radial;
     }
     if (attack) {
       while (
@@ -752,6 +764,7 @@ function update(dt) {
         time - attack.start >= attack.impacts[attack.index]
       ) {
         attack.index++;
+        if(regionalEncounter?.near(player.root.position)&&contact(player.root,regionalEncounter.actor.root,attack.reach,Math.acos(.1)))regionalEncounter.hit(attack.damage);
         if (contact(player.root, foe.root, attack.reach, Math.acos(0.1))) {
           hitFoe(attack.damage);
           if (attack.riposte) record("riposte");
@@ -762,13 +775,13 @@ function update(dt) {
     if (enemyPhase !== "windup") face(foe, player.root.position);
     if (enemyPhase === "stagger" && time >= enemyUntil) enemyPhase = "approach";
     if (tutorial.stage >= 2 && enemyHp > 0 && enemyPhase === "approach") {
-      if (distanceNow > 2) {
+      if (distanceNow > 2 && Math.hypot(player.root.position.x,player.root.position.z)<13) {
         const dir = player.root.position
           .subtract(foe.root.position)
           .normalize();
         foe.root.position.addInPlace(dir.scale(dt * 1.65));
         animate(foe, "Walking_A", true);
-      } else if (time >= enemyUntil) {
+      } else if (distanceNow<=2 && time >= enemyUntil) {
         enemyPhase = "windup";
         enemyAttack = sentinelAttack(enemyAttackIndex++, boss && enemyHp <= 50);
         enemyUntil = time + enemyAttack.windup;
@@ -830,27 +843,27 @@ function update(dt) {
     } else if (enemyPhase === "recover" && time >= enemyUntil)
       enemyPhase = "approach";
   }
-  if (!execution && locked && enemyHp > 0) {
-    face(player, foe.root.position);
+  if (!execution && locked && (enemyHp > 0||regionalEncounter?.near(player.root.position))) {
+    const target=regionalEncounter?.near(player.root.position)?regionalEncounter.actor.root:foe.root;
+    face(player, target.position);
     if (activeSettings.lockFollow) {
       camera.alpha +=
         (Math.atan2(
-          player.root.position.z - foe.root.position.z,
-          player.root.position.x - foe.root.position.x,
+          player.root.position.z - target.position.z,
+          player.root.position.x - target.position.x,
         ) -
           camera.alpha) *
         Math.min(1, dt * 3);
     }
   }
-  if (enemyHp <= 0 && hp > 0 && !execution && time > busyUntil)
-    animate(player, "Idle", true);
+
   lantern.position.copyFrom(lanternWorldPosition(carriedLantern));
   if (!execution)
     lantern.intensity = lanternOn ? 1.8 + Math.sin(time * 7) * 0.12 : 0;
   ring.position.copyFrom(player.root.position);
   ring.position.y = 0.08;
-  ring.isVisible = time < parryUntil || counter.available(foe, time);
-  ring.scaling.setAll(counter.available(foe, time) ? 1.2 : 1);
+  ring.isVisible = time < parryUntil || counter.available(activeOpponent(), time);
+  ring.scaling.setAll(counter.available(activeOpponent(), time) ? 1.2 : 1);
   impactOrb.isVisible = time < pulseUntil;
   if (impactOrb.isVisible) impactOrb.scaling.setAll(0.7);
   const pulse = enemyPhase === "windup" ? 0.5 + Math.sin(time * 24) * 0.3 : 0;
@@ -868,9 +881,11 @@ function update(dt) {
       player.root.position.z - movementStartZ,
     ),
     dt,
-    grounded: player.root.position.y <= 0.01,
+    grounded: regionalWorld.controller.grounded,
     enabled: hp > 0 && !execution && !paused,
   });
+  if(pendingRegionalSave&&time-lastRegionalSaveAt>3&&hp>0&&!execution&&!attack&&regionalWorld.controller.grounded){lastRegionalSaveAt=time;if(experience?.save())pendingRegionalSave=false;}
+  if(time-shadowBudgetAt>.5){shadowBudgetAt=time;const map=shadows.getShadowMap();if(map)map.renderList=[...shadowCandidates].filter(m=>!m.isDisposed()&&m.isEnabled()&&Vector3.DistanceSquared(m.getAbsolutePosition(),player.root.position)<35*35);}
   $("stamina").style.width = stamina + "%";
   $("enemy-hud").hidden = tutorial.stage < 2;
   $("health").style.width = hp + "%";
@@ -878,7 +893,7 @@ function update(dt) {
   $("energy").style.width = power + "%";
   $("hp-value").textContent = Math.ceil(hp);
   $("power-value").textContent = power;
-  $("counter").classList.toggle("available", counter.available(foe, time));
+  $("counter").classList.toggle("available", counter.available(activeOpponent(), time));
   $("judge").classList.toggle("available", availableJudgment());
   $("enemy-telegraph").hidden = enemyPhase !== "windup";
   $("enemy-telegraph").value =
@@ -1047,6 +1062,27 @@ async function boot() {
         throw Error(loader.error || "Unable to prepare the Forgotten Path.");
       }
       void movementFoley.prepare();
+      regionalWorld=new RegionWorld(scene);
+      floor.setEnabled(false);
+      // Retained central structures now register their actual bounds for traversal/camera.
+      for(const mesh of scene.meshes)if(['ruined wall','ancient trunk','lantern post','broken path'].includes(mesh.name)){
+        mesh.computeWorldMatrix(true);const b=mesh.getBoundingInfo().boundingBox;
+        regionalWorld.solids.push({id:mesh.name,minX:b.minimumWorld.x,maxX:b.maximumWorld.x,minZ:b.minimumWorld.z,maxZ:b.maximumWorld.z,minY:b.minimumWorld.y,maxY:b.maximumWorld.y,enabled:true});
+        mesh.metadata={...mesh.metadata,cameraSolid:true};
+      }
+      cameraObstruction=new RegionCameraController(scene,camera);
+      regionalEncounter=new RegionalEncounter({scene,world:regionalWorld,animate,notice,
+        load:()=>loadActor(minionUrl,'regional-scavenger-candidate',1.3,new Vector3(43,groundHeight(43,-24),-24)),
+        damage(amount){
+          const delta=regionalEncounter.actor.root.position.subtract(player.root.position).normalize();
+          const facing=delta.x*Math.sin(player.root.rotation.y)+delta.z*Math.cos(player.root.rotation.y);
+          if(canParry(time,parryUntil,facing)){
+            const reward=deflectionReward(time,parryStarted);power=Math.min(100,power+reward.lanternPower);
+            counter.open(regionalEncounter.actor,time,reward.counterSeconds);regionalEncounter.state='stagger';regionalEncounter.until=regionalEncounter.time+1.3;recoveryUntil=0;parryUntil=0;notice('SCAVENGER DEFLECTED · RIPOSTE',1.1);return;
+          }
+          hp=Math.max(0,hp-amount);attack=null;counter.clear();recoveryUntil=time+.4;animate(player,hp?'Hit_A':'Death_A');notice(hp?'The scavenger strikes.':'Your light fades. Return to a checkpoint.',3);}
+      });regionalEncounter.playerRoot=player.root;
+      document.getElementById('region-return').onclick=()=>{if(!execution&&!attack){regionalWorld.respawn(player.root.position);hp=100;stamina=100;enemyPhase='approach';enemyUntil=time+2;experience?.save();}};
       mountHipLantern(carriedLantern, player.root);
       started = true;
       reset();
@@ -1076,7 +1112,7 @@ async function boot() {
               !attack &&
               time >= busyUntil &&
               time >= recoveryUntil,
-            grounded: player.root.position.y < 0.02 && verticalVelocity === 0,
+            grounded: regionalWorld.controller.grounded,
             energy: power,
             characterId: "wanderer",
             weapon: currentWeapon,
@@ -1158,6 +1194,7 @@ async function boot() {
         },
         onScreen(value) {
           keys.clear();
+          cameraObstruction?.suspend(value!=="game");
           if (value !== "game" && value !== "paused-menu")
             judgement?.cancel("screen-transition");
           if (value === "game" && !execution)
@@ -1174,7 +1211,7 @@ async function boot() {
             !attack &&
             time >= busyUntil &&
             time >= recoveryUntil &&
-            player.root.position.y <= 0.01
+            regionalWorld.controller.grounded
           );
         },
         applySettings(settings) {
@@ -1209,11 +1246,12 @@ async function boot() {
               health: hp,
               power,
               stamina,
-              position: [player.root.position.x, 0, player.root.position.z],
+              position: [player.root.position.x, player.root.position.y, player.root.position.z],
               weapon: currentWeapon,
             },
             tutorial: tutorial.snapshot(),
-            world: { ...previous?.world, essenceCollected },
+            world: { ...previous?.world, essenceCollected,region:regionalWorld.snapshot(),regionCreatureDefeated:regionalEncounter?.defeated||false },
+            location:locationAt(player.root.position.x,player.root.position.z).name,
             inventory: essenceCollected
               ? [
                   ...(previous?.inventory || []).filter(
@@ -1232,12 +1270,15 @@ async function boot() {
           };
         },
         load(data) {
+          pendingRegionalSave=false;
           reset();
           tutorial = new Tutorial(data.tutorial);
           hp = data.player.health;
           power = data.player.power;
           stamina = data.player.stamina;
           player.root.position.copyFromFloats(...data.player.position);
+          regionalWorld.load(data.world.region,player.root.position);
+          regionalEncounter.restore(data.world.regionCreatureDefeated);
           currentWeapon = data.player.weapon;
           $("weapon").value = currentWeapon;
           essenceCollected = data.world.essenceCollected;
@@ -1290,7 +1331,7 @@ async function boot() {
               "Your saved light has faded. Reset the encounter to recover.",
               5,
             );
-          camera.lowerRadiusLimit = 4;
+          camera.lowerRadiusLimit = .65;
           camera.alpha = -Math.PI / 2;
           camera.beta = 1.12;
           camera.radius = 8;
@@ -1311,6 +1352,11 @@ async function boot() {
         },
       },
     });
+    if(import.meta.env.DEV&&new URLSearchParams(location.search).has('qa')){
+      const {installRegionQA}=await import('./region/qa-driver.js');
+      installRegionQA({update,intent:value=>qaIntent=value,interact:()=>action('interact'),jump:()=>action('jump'),save:()=>experience.save(),scene,engine,
+        state:()=>({position:player?[player.root.position.x,player.root.position.y,player.root.position.z]:null,grounded:regionalWorld?.controller.grounded,region:regionalWorld?.snapshot(),health:hp,power,creature:regionalEncounter?{loaded:!!regionalEncounter.actor,hp:regionalEncounter.hp,state:regionalEncounter.state}:null,camera:{radius:camera.radius,desired:camera.radius+(cameraObstruction?.offset||0)},solids:regionalWorld?.solids.length})});
+    }
     $("loading").classList.add("hidden");
     canvas.tabIndex = 0;
     let lastFrame = performance.now();
@@ -1329,6 +1375,9 @@ async function boot() {
     window.addEventListener(
       "pagehide",
       () => {
+        cameraObstruction?.dispose();
+        regionalEncounter?.dispose();
+        regionalWorld?.dispose();
         movementFoley.dispose();
         judgement?.dispose();
         experience.dispose();
