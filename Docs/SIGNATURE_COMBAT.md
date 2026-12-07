@@ -1,3 +1,5 @@
+> **Historical Unity reference:** superseded by the Babylon.js migration. C# components described below have been removed. See `BABYLON_MIGRATION.md` and the root README for the active JavaScript application.
+
 # Riposte & Lantern's Judgment — implementation and authoring contract
 
 ## Status and scope

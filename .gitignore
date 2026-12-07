@@ -11,3 +11,6 @@ UserSettings/
 __pycache__/
 Assets/_Project/Animations/Mixamo_Local/
 Assets/_Project/Art/Quaternius_Local/
+node_modules/
+dist/
+.vercel/

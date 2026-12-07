@@ -1,3 +1,5 @@
+> **Historical Unity reference:** superseded by the Babylon.js migration. C# components described below have been removed. See `BABYLON_MIGRATION.md` and the root README for the active JavaScript application.
+
 # Lantern Vale — Unity Import & Integration Guide
 
 > **Status:** No asset in this repo has been tested in Unity (Unity is not available in the acquisition environment). Everything below is the **required in-editor checklist** to move assets from *Validated* (file-level checks passed) to *Tested*. Do not mark assets as tested until each step passes.
