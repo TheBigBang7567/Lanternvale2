@@ -1,4 +1,6 @@
-import { MeshBuilder, StandardMaterial, Color3 } from "@babylonjs/core";
+import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder.js";
+import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial.js";
+import { Color3 } from "@babylonjs/core/Maths/math.color.js";
 
 /** Fixed-size reusable visual set; no per-frame particle creation or global timeScale. */
 export class ExecutionEffects {

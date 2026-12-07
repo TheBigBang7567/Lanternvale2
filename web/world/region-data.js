@@ -2,7 +2,8 @@
  * R0 design specification ONLY. Not loaded into the playable scene yet.
  * Coordinates: metres, X east / Z north. All names except Minokawa are working fiction.
  * No renderer imports: usable by Babylon.js, a separately approved Three.js adapter,
- * or a later Unity data importer without serializing engine objects.
+ * or a future data consumer without serializing engine objects.
+ * Active runtime stays Babylon.js 8; no engine migration is part of Region 01.
  */
 export const region = {
   id: "veiled-watershed",
@@ -10,6 +11,31 @@ export const region = {
   specificationVersion: 1,
   implementationStatus: "design-only",
   firstMajorBossId: "minokawa",
+  // Current creative brief: seven public locations in ONE open-world region.
+  // areaIds reference the older survey graph below, not implemented scene chunks.
+  locations: [
+    {
+      id: "forest-outskirts",
+      name: "Forest Outskirts",
+      areaIds: ["outskirts"],
+    },
+    {
+      id: "forgotten-path",
+      name: "Forgotten Path",
+      areaIds: ["outskirts", "hamlet"],
+      routeIds: ["verge-hearth"],
+    },
+    { id: "forgotten-hamlet", name: "Forgotten Hamlet", areaIds: ["hamlet"] },
+    { id: "whispering-river", name: "Whispering River", areaIds: ["river"] },
+    { id: "hollow-marsh", name: "Hollow Marsh", areaIds: ["marsh"] },
+    { id: "overgrown-ruins", name: "Overgrown Ruins", areaIds: ["ruins"] },
+    {
+      id: "ancient-grove",
+      name: "Ancient Grove",
+      areaIds: ["grove", "shrine"],
+      bossSubsite: "minokawa-sanctuary",
+    },
+  ],
   entryArea: "outskirts",
   extentMetres: { width: 480, depth: 480, minElevation: 0, maxElevation: 85 },
   timeBands: [

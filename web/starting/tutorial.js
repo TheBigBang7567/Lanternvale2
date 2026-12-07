@@ -17,7 +17,8 @@ export const stages = [
   {
     title: "IV · A steady hand",
     text: "The sentinel’s weapon tells you when to defend. Practice one response at a time.",
-    goals: ["parry", "riposte", "perfect"],
+    goals: ["parry", "riposte"],
+    optionalGoals: ["perfect"],
   },
   {
     title: "V · The guardian’s echo",
@@ -34,7 +35,7 @@ export class Tutorial {
   constructor(data = { stage: 0, completed: [] }) {
     this.stage = data.stage;
     this.completed = new Set(data.completed);
-    // Resume saves that were waiting only for a removed dodge lesson.
+    // Resume saves waiting only for a removed dodge or optional perfect lesson.
     while (
       this.stage < stages.length - 1 &&
       stages[this.stage].goals.every((goal) => this.completed.has(goal))
@@ -42,7 +43,11 @@ export class Tutorial {
       this.stage++;
   }
   record(event) {
-    if (!stages[this.stage].goals.includes(event)) return false;
+    if (!(
+      stages[this.stage].goals.includes(event) ||
+      stages[this.stage].optionalGoals?.includes(event)
+    ))
+      return false;
     this.completed.add(event);
     if (stages[this.stage].goals.every((goal) => this.completed.has(goal))) {
       this.stage = Math.min(5, this.stage + 1);

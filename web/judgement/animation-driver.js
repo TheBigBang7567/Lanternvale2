@@ -1,4 +1,4 @@
-import { AnimationEvent } from "@babylonjs/core";
+import { AnimationEvent } from "@babylonjs/core/Animations/animationEvent.js";
 
 /** Clone source animation data; never inject events into shared imported clips. */
 export class ExecutionAnimationDriver {

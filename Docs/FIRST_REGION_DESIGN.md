@@ -1,3 +1,5 @@
+> **Current location names:** See `region.locations` and [the Region 01 audit](REGION01_AUDIT.md) for the seven public locations. The older survey-zone IDs below are retained for compatibility; the sanctuary is a boss subsite within Ancient Grove, and Forgotten Path is a regional corridor—not a linear world scope.
+
 # LANTERN VALE — Region 01: The Veiled Watershed
 
 **Status: proposed production design and renderer-independent data specification. Not a completed playable open world.**

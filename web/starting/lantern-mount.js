@@ -1,4 +1,4 @@
-import { Vector3 } from "@babylonjs/core";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector.js";
 
 /** One shared socket on the actual imported hips node; explicit root fallback for other rigs. */
 export const hipSocket = Object.freeze({ x: 0.33, y: -0.03, z: -0.06 });

@@ -1,4 +1,4 @@
-import { SceneLoader } from "@babylonjs/core";
+import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
 import treeUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/tree_oak.glb?url";
 import rockUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/rock_largeA.glb?url";
 import grassUrl from "../../Assets/_Project/Art/Environments/Kenney/Nature/grass_large.glb?url";
@@ -39,6 +39,8 @@ export async function enrichForgottenPath(scene) {
         .copyFrom(scale)
         .scaleInPlace(kind === "tree" ? 2.4 : kind === "moss" ? 2 : 1.5);
       node.rotation.y = angle;
+      for (const mesh of node.getChildMeshes())
+        mesh.metadata = { ...mesh.metadata, combatOccluder: kind === "rock" };
       if (kind !== "rock") vegetation.push({ node, phase: i });
     }
   }

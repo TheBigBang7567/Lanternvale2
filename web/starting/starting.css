@@ -706,3 +706,22 @@ body[data-tutorial-stage="1"] aside {
     bottom: 24px;
   }
 }
+#enemy-telegraph {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 10px;
+  border: none;
+  appearance: none;
+  background: #ffffff18;
+  accent-color: #ddbc7d;
+}
+#enemy-telegraph::-webkit-progress-bar {
+  background: #ffffff18;
+}
+#enemy-telegraph::-webkit-progress-value {
+  background: #ddbc7d;
+}
+#enemy-telegraph[hidden] {
+  display: none;
+}

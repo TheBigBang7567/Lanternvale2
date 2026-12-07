@@ -1,5 +1,8 @@
 # Lantern Vale — Babylon.js
 
+
+**Current scope:** Region 01 is a seven-location open world, with Minokawa as its regional boss—not the game finale. The runtime is still the Forgotten Path practice scene; regional geometry and Minokawa gameplay are not implemented. See [the implementation audit, priorities and verified refinements](Docs/REGION01_AUDIT.md). Babylon.js 8 / JavaScript / Vite remain the active stack.
+
 A JavaScript browser combat prototype: a hooded wanderer, lantern-lit forest crossing and skeleton opponent. Babylon.js is now the active engine. **The Unity C# runtime and Unity tests have been removed at the user's request**, not maintained as a parallel implementation. Recover the original source from Git history before this migration.
 
 ## Run
